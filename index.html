@@ -151,6 +151,18 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--mut);fon
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:32px;gap:24px}.how{grid-template-columns:repeat(2,minmax(0,1fr))}.how div:nth-child(3){padding-left:0;border-left:0}.final{grid-template-columns:1fr}}
 @media(max-width:560px){.dd{display:none}.rungs{grid-template-columns:repeat(3,minmax(0,1fr));height:auto}.rung{height:auto!important;min-height:0;border-radius:10px}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board>.c:nth-child(3){border-left:0;border-top:1px solid #1d2130}.board>.c:nth-child(4){border-top:1px solid #1d2130}.opts{grid-template-columns:1fr}.mark span{display:none}.mode{grid-template-columns:1fr}.prac{grid-template-columns:1fr}.mode .go{grid-row:auto;grid-column:1}}
 @media(prefers-reduced-motion:reduce){.float{animation:none;opacity:0}.btn{transition:none}}
+.lb{margin-top:22px;border-top:2px solid var(--ink);padding-top:14px}
+.lbp{font:800 34px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:2px 0 4px}
+.lbp em{font-style:normal;color:var(--redt)}
+.lbf{margin-top:12px}
+.lbf input[type=text]{height:46px;flex:1 1 170px;font-size:16px}
+#lbT{list-style:none;margin:14px 0 0;padding:0}
+#lbT li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+#lbT li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbT li i{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}
+#lbT li b{font:700 19px "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+#lbT li.me{background:var(--soft);margin:0 -8px;padding:8px;border-radius:6px;border-bottom-color:transparent}
+#lbT li.me span{font-weight:700}
 </style>
 </head>
 <body>
@@ -255,12 +267,20 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--mut);fon
    <p class="grid" id="eG"></p>
    <div class="row"><button class="btn" id="bShare">Copy result</button><button class="btn q" id="bOther"></button><span class="note" id="cpd"></span></div>
    <div class="stats" id="eSt"></div>
+   <div class="lb hide" id="lb" aria-live="polite">
+    <p class="kick">Today's players</p>
+    <div class="lbp" id="lbP">Checking the board…</div>
+    <p class="note" id="lbS"></p>
+    <form class="row lbf hide" id="lbF"><input type="text" id="lbN" maxlength="16" placeholder="Nickname for the board" autocomplete="nickname" aria-label="Nickname"><button class="btn n">Join the board</button></form>
+    <p class="note" id="lbE"></p>
+    <ol id="lbT"></ol>
+   </div>
   </div>
   <table id="eT"></table>
  </div></div>
 </div></div>
 
-<footer><div class="wrap">Knowgame.io prototype · 316 checked questions · Results are saved in this browser only.</div></footer>
+<footer><div class="wrap">Knowgame.io prototype · 316 checked questions · Daily scores go on the public leaderboard. No signup.</div></footer>
 <script>
 {
 const B=[
@@ -692,6 +712,7 @@ function end(r){
   $('bOther').onclick=()=>start(daily?'easy':mode);
   $('cpd').textContent='';G.share=`Knowgame ${daily?'No. '+r.n:MODE[mode].name}\n${fmt(r.score)} pts · ${rank(r.score,mode)}\n${r.grid}\nknowgame.io`;
   hud0(r.score);
+  if(daily)board(r);else $('lb').classList.add('hide');
 }
 function hud0(sc){$('sc').dataset.v=sc;$('sc').textContent=fmt(sc);$('qn').textContent='Final';$('mu').textContent='—';$('tm').textContent='0';$('bar').style.width='0'}
 function home(){clearInterval(timer);view('start');const s=load('daily');
@@ -708,6 +729,34 @@ $('wR').oninput=()=>{G.wager=+$('wR').value;$('wV').textContent=fmt(G.wager)};
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const r=$('wR');r.value=Math.round(G.score*+b.dataset.w);r.oninput()});
 $('bW').onclick=()=>{G.wager=+$('wR').value;ask()};
 $('bShare').onclick=async()=>{try{await navigator.clipboard.writeText(G.share);$('cpd').textContent='Copied'}catch(e){$('cpd').textContent=G.share}};
+const SB='https://dqlqrewsvgueoyuethqa.supabase.co/rest/v1/rpc/',SK='sb_publishable_qYJbrVXVlOJPMiNZeOfPVQ_mPSGabFs';
+const NICK=/^[A-Za-z0-9 _.\-]{2,16}$/,BADW=/(fuck|shit|cunt|nigg|fag|bitch|whore|nazi|hitler|porn|pussy)/i;
+async function rpc(fn,body){const r=await fetch(SB+fn,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||r.status)}return r.json()}
+function pid(){let p=localStorage.getItem('blitz:v1:pid');if(!p){p=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));try{localStorage.setItem('blitz:v1:pid',p)}catch(e){}}return p}
+let LB=null;
+async function board(r){
+  LB=r;$('lb').classList.remove('hide');$('lbP').textContent='Checking the board…';$('lbS').textContent='';$('lbE').textContent='';$('lbT').innerHTML='';$('lbF').classList.add('hide');
+  const nick=localStorage.getItem('blitz:v1:nick')||null,correct=(r.rows||[]).filter(x=>x[2]).length;
+  try{drawBoard(await rpc('kg_submit',{p_day:r.n,p_player:pid(),p_score:r.score,p_correct:correct,p_nickname:nick}))}
+  catch(e){$('lbP').textContent='Board unavailable';$('lbS').textContent="Couldn't reach the leaderboard. Your score is still saved here."}
+}
+function drawBoard(b){
+  if(!b||!b.me||LB==null||b.day!=LB.n){$('lb').classList.add('hide');return}
+  const me=b.me,t=b.total,pct=t>1?Math.round(me.below/(t-1)*100):null;
+  $('lbP').innerHTML=pct==null?'First to play today':'You beat <em>'+pct+'%</em> of players';
+  $('lbS').textContent='No. '+fmt(me.rank)+' of '+fmt(t)+' player'+(t==1?'':'s')+' today'+(me.nickname?' · on the board as '+me.nickname:'');
+  $('lbF').classList.toggle('hide',!!me.nickname);
+  $('lbT').innerHTML=b.top.length?b.top.map((x,i)=>`<li class="${x.me?'me':''}"><i>${i+1}</i><span>${esc(x.nickname)}</span><b>${fmt(x.score)}</b></li>`).join(''):'';
+  if(!b.top.length)$('lbE').textContent='No names on the board yet. Add yours.';else $('lbE').textContent='';
+  G.share=G.share.replace(/\n(Beat|First)[^\n]*/,'').replace(/\nknowgame\.io$/,(pct==null?'\nFirst to play today':'\nBeat '+pct+'% of players')+'\nknowgame.io');
+}
+$('lbF').addEventListener('submit',async e=>{e.preventDefault();const n=$('lbN').value.trim().replace(/\s+/g,' ');
+  if(!NICK.test(n)){$('lbE').textContent='Use 2 to 16 letters, numbers, spaces, dots, dashes or underscores.';return}
+  if(BADW.test(n)){$('lbE').textContent='Pick a different nickname.';return}
+  $('lbE').textContent='Saving…';
+  try{const b=await rpc('kg_set_name',{p_day:LB.n,p_player:pid(),p_nickname:n});try{localStorage.setItem('blitz:v1:nick',n)}catch(e){}drawBoard(b)}
+  catch(e){$('lbE').textContent=/nickname/.test(e.message)?'Pick a different nickname.':"Couldn't save. Try again."}});
 home();
 }
 </script>
