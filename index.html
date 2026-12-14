@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowgame daily sports IQ</title>
+<meta name="description" content="Knowgame: a daily sports IQ game. Seven questions on niche rules, terms and history from pro and college football, basketball, hockey and soccer. Answer fast, build a streak, bet it all in Overtime.">
+<meta name="theme-color" content="#0c1e46">
+<meta property="og:title" content="Knowgame: daily sports IQ">
+<meta property="og:description" content="Seven questions a day. Easy wins and deep cuts from football, basketball, hockey and soccer. How much ball do you know?">
+<meta property="og:url" content="https://knowgame.io/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://knowgame.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070b16);--ink:light-dark(#0d1220,#eef1f8);--mut:light-dark(#5a6275,#9aa3b8);
+--line:light-dark(#e3e6ee,#1f2840);--soft:light-dark(#f3f5f9,#10172a);--card:light-dark(#ffffff,#0d1426);
+--navy:#0c1e46;--navy2:#132a5e;--red:#d22630;--redt:light-dark(#c21f2a,#ff5560);--blk:#0a0b0f;--bluet:light-dark(#1d3f8f,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;letter-spacing:-.005em}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+header{background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.mark svg{width:30px;height:30px}
+.mark b em{font-style:normal;color:#ff4a55}
+.mark b{font:800 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em}
+.mark span{font-size:13px;color:#aab6d6;border-left:1px solid rgba(255,255,255,.2);padding-left:10px}
+header .sp{flex:1}
+.date{font-size:14px;color:#c9d2ea}
+.date b{color:#fff;font-weight:600}
+.hero{background:var(--navy);color:#fff;background-image:linear-gradient(115deg,transparent 0 62%,rgba(255,255,255,.035) 62% 70%,transparent 70%),radial-gradient(120% 90% at 100% 0,var(--navy2),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;padding-top:48px;padding-bottom:56px;align-items:center}
+.hero h2{font-size:clamp(40px,6vw,64px);line-height:.98;margin:0 0 16px;font-weight:800}
+.hero h2 span{color:#ff4a55}
+.sports{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px!important;font-size:14px;font-weight:500}.sports span{display:inline-flex;gap:7px;align-items:center;color:#dfe6f7}.sports svg{width:18px;height:18px;color:#ff4a55}
+.hero p{color:#c9d2ea;margin:0 0 8px;max-width:46ch;font-size:17px}
+.modes{display:grid;gap:14px}
+.mode{background:#fff;color:#0d1220;border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+.mode h3{margin:0;font-size:28px;line-height:1}
+.mode .lvl{display:inline-block;font:600 12px Inter;padding:3px 8px;border-radius:6px;background:#eef2fb;color:#1d3f8f;margin-left:8px;vertical-align:middle}
+.mode .lvl.hard,.mode.pro .lvl{background:#fdecee;color:#c21f2a}
+.mode p{grid-column:1;margin:0;color:#5a6275;font-size:15px}
+.mode .go{grid-row:1/3;grid-column:2}
+.prac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.prac .mode{grid-template-columns:1fr;align-content:start}.prac .mode .go{grid-row:auto;grid-column:1;margin-top:8px}.prac h3{font-size:24px}
+.mode small{grid-column:1/-1;color:#5a6275;font-size:13px;border-top:1px solid #e3e6ee;padding-top:10px;margin-top:8px}
+.btn{min-height:46px;padding:0 20px;border-radius:10px;border:1px solid transparent;font-weight:600;cursor:pointer;background:var(--red);color:#fff;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,background .15s}
+.btn:hover{background:#b81f28}.btn:active{transform:translateY(1px)}
+.btn.n{background:var(--navy)}.btn.n:hover{background:var(--navy2)}
+.btn.q{background:transparent;border-color:var(--line);color:var(--ink)}.btn.q:hover{background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #5b8cff;outline-offset:2px}
+section.band{padding:44px 0}
+.kick{font:600 14px Inter;color:var(--redt);margin:0 0 6px}
+.band h2{font-size:34px;margin:0 0 22px;line-height:1.05}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.how div{padding:16px 18px 4px 0}
+.how div+div{padding-left:18px;border-left:1px solid var(--line)}
+.how b{display:block;white-space:nowrap;font:800 clamp(30px,7vw,44px)/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--ink)}
+.how b em{font-style:normal;color:var(--redt)}
+.how span{color:var(--mut);font-size:15px}
+.how2{padding:64px 0}
+@media(max-width:820px){.how2 .wrap{grid-template-columns:1fr!important;gap:32px}.demo{transform:none!important}}
+.how2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.how2 h2,.ladder h2{font-size:clamp(32px,4.4vw,46px);line-height:1.02;margin:0 0 26px;font-weight:800}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);grid-row:1/3;font:800 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--redt)}
+.steps b{font-weight:600}.steps span{color:var(--mut)}
+.demo{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(12,30,70,.45);transform:rotate(1.5deg)}
+.dh{background:var(--navy);color:#fff;padding:20px 22px;display:grid;gap:2px}
+.dh span{font-size:13px;color:#9fb0d8}.dh b{font:800 38px/1 "Barlow Condensed","Arial Narrow",sans-serif}.dh small{color:#c9d2ea;font-size:14px}
+.demo ul{list-style:none;margin:0;padding:6px 22px}
+.demo li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.demo li:last-child{border:0;font-weight:700;font-size:19px}.demo li:last-child span:last-child{color:var(--redt)}
+.demo figcaption{font-size:12px;color:var(--mut);padding:0 22px 14px}
+.ladder{background:var(--blk);color:#fff;padding:64px 0 56px}
+.ladder .kick{color:#ff4a55}
+.rungs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:280px}
+.rung{background:#161a26;border-top:3px solid #2f3650;border-radius:10px 10px 0 0;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;min-height:84px}
+.rung b{font:800 clamp(18px,2.4vw,26px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif}
+.rung span{font-size:13px;color:#8b93a8;margin-top:4px;font-variant-numeric:tabular-nums}
+.rung.top{background:var(--red);border-color:#ff8a92}.rung.top span{color:#ffe1e3}
+.lnote{color:#8b93a8;font-size:13px;margin:16px 0 0}
+.ico{width:22px;height:22px;flex:none}
+#game{padding:28px 0 56px}
+.board{background:var(--blk);color:#fff;border-radius:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;position:relative}
+.board>.c{padding:12px 18px 14px}
+.board>.c+.c{border-left:1px solid #1d2130}
+.board small{display:block;font-size:12px;color:#8b93a8;font-weight:500}
+.board strong{font:700 clamp(28px,5vw,40px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.board .r{color:#ff4a55}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:#ff4a55;width:100%}
+.float{position:absolute;left:18px;top:-6px;font:800 28px "Barlow Condensed","Arial Narrow",sans-serif;pointer-events:none;animation:up 1.2s ease-out forwards}
+@keyframes up{from{opacity:1;transform:translateY(14px)}to{opacity:0;transform:translateY(-14px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:16px;overflow:hidden;box-shadow:0 1px 2px rgba(10,20,50,.05),0 12px 32px -20px rgba(10,20,50,.25)}
+.ch{display:flex;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;color:var(--bluet)}
+.ch .sp{flex:1}
+.pill{font:600 13px Inter;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.pill.ot{background:var(--red);color:#fff}
+.cb{padding:22px}
+.qt{font-size:clamp(21px,2.8vw,27px);line-height:1.3;font-weight:600;margin:0 0 20px;letter-spacing:-.01em;max-width:44ch}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1 1 260px;font-size:17px;padding:0 16px;height:52px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+input[type=text]:focus{outline:none;border-color:var(--bluet);background:var(--bg)}
+.lifes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lifes .btn{min-height:40px;font-size:14px;padding:0 14px}
+.mask{font:600 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.18em;margin:0 0 14px;color:var(--bluet)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:58px;text-align:left;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500;cursor:pointer;font-size:16px;display:flex;gap:12px;align-items:center}
+.opt:hover{border-color:var(--bluet);background:var(--soft)}
+.opt i{font:700 15px "Barlow Condensed","Arial Narrow",sans-serif;width:26px;height:26px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-style:normal;flex:none;color:var(--mut)}
+.res{padding:20px 22px;color:#fff}
+.res.ok{background:var(--navy)}.res.no{background:var(--blk)}
+.res h3{margin:0;font-size:34px;line-height:1}
+.res p{margin:6px 0 0;color:#c9d2ea}
+.res p b{color:#fff}
+.rc{display:grid;gap:0;margin:0;padding:0 22px;list-style:none}
+.rc li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.rc li:last-child{border-bottom:0;font-weight:700;font-size:18px}
+.rc li:last-child span:last-child{color:var(--redt)}
+.fact{margin:6px 22px 18px;padding:12px 14px;background:var(--soft);border-radius:10px;color:var(--mut);font-size:15px}
+.fact b{color:var(--ink)}
+.foot{padding:0 22px 22px}
+.wv{font:800 clamp(64px,12vw,104px)/.9 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--redt);font-variant-numeric:tabular-nums;margin:8px 0}
+input[type=range]{width:100%;accent-color:var(--red);height:40px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.big{font:800 clamp(72px,13vw,120px)/.88 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.rank{font:700 30px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--redt);margin:6px 0 10px}
+.grid{font-size:26px;letter-spacing:3px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:18px}
+.stats div{padding:10px 0}.stats div+div{padding-left:14px;border-left:1px solid var(--line)}
+.stats b{display:block;font:800 32px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.stats span{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mut);width:34px;font-weight:600}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--mut);font-size:13px}
+.note{font-size:13px;color:var(--mut)}
+.hide{display:none!important}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--mut);font-size:13px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:32px;gap:24px}.how{grid-template-columns:repeat(2,minmax(0,1fr))}.how div:nth-child(3){padding-left:0;border-left:0}.final{grid-template-columns:1fr}}
+@media(max-width:560px){.dd{display:none}.rungs{grid-template-columns:repeat(3,minmax(0,1fr));height:auto}.rung{height:auto!important;min-height:0;border-radius:10px}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board>.c:nth-child(3){border-left:0;border-top:1px solid #1d2130}.board>.c:nth-child(4){border-top:1px solid #1d2130}.opts{grid-template-columns:1fr}.mark span{display:none}.mode{grid-template-columns:1fr}.prac{grid-template-columns:1fr}.mode .go{grid-row:auto;grid-column:1}}
+@media(prefers-reduced-motion:reduce){.float{animation:none;opacity:0}.btn{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-fp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4.5 19.5c-1.6-5.4 2.6-13.4 15-15 1.6 5.4-2.6 13.4-15 15z"/><path d="M9 15l6-6M10.5 10.5l1.4 1.4M12.1 8.9l1.4 1.4M8.9 12.1l1.4 1.4"/></symbol>
+ <symbol id="i-bp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3 2.4 3 10.4 0 12.8M18.4 5.6c-3 2.4-3 10.4 0 12.8"/></symbol>
+ <symbol id="i-h" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><ellipse cx="12" cy="14" rx="8" ry="3"/><path d="M4 14v3c0 1.7 3.6 3 8 3s8-1.3 8-3v-3"/><path d="M17 4l-4 8"/></symbol>
+ <symbol id="i-s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/><path d="M12 3v5.2M15.3 10.6l5-1.6M14 14.5l3 4.2M10 14.5l-3 4.2M8.7 10.6l-5-1.6"/></symbol>
+ <symbol id="i-ot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 3h4M12 3v3"/></symbol>
+</svg>
+<header><div class="wrap">
+ <a class="mark" href="#" id="home"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#d22630"/><path d="M8 6h4.6v7.2L18.3 6H24l-6.6 8.2L24.4 24h-5.7l-4.6-6.6-1.5 1.8V24H8z" fill="#fff"/><circle cx="24.5" cy="5.5" r="2.2" fill="#fff"/></svg><b>KNOW<em>GAME</em></b><span>Daily sports IQ</span></a>
+ <span class="sp"></span><span class="date" id="date"></span>
+</div></header>
+
+<div id="start">
+ <div class="hero"><div class="wrap">
+  <div>
+   <h2>Seven questions.<br><span>Every second counts.</span></h2>
+   <p>Easy wins and deep-cut rules, terms and history from pro and college football, basketball, hockey and soccer. Answer fast, build a streak, then risk it all in Overtime.</p>
+   <p class="sports"><span><svg><use href="#i-fp"/></svg>Football</span><span><svg><use href="#i-bp"/></svg>Basketball</span><span><svg><use href="#i-h"/></svg>Hockey</span><span><svg><use href="#i-s"/></svg>Soccer</span></p>
+  </div>
+  <div class="modes">
+   <div class="mode pro"><h3>Today's game<span class="lvl">Daily</span></h3><p>Seven questions, from easy to deep cuts. Same for everyone, once a day.</p><button class="btn go" id="pD">Play today</button><small id="sD">Type your answers. Hints if you need them.</small></div>
+   <div class="prac">
+    <div class="mode"><h3>Practice<span class="lvl">Easy</span></h3><p>Multiple choice, Rookie questions.</p><button class="btn n go" id="pE">Play</button></div>
+    <div class="mode"><h3>Practice<span class="lvl hard">Hard</span></h3><p>Type it. Pro and Hall of Fame only.</p><button class="btn n go" id="pH">Play</button></div>
+   </div>
+  </div>
+ </div></div>
+ <section class="how2"><div class="wrap">
+  <div>
+   <p class="kick">How scoring works</p>
+   <h2>Right is good. Fast and on a streak is how you climb.</h2>
+   <ol class="steps">
+    <li><b>Base points</b><span>Rookie 100, Pro 200, Hall of Fame 300.</span></li>
+    <li><b>Speed bonus</b><span>Up to half the base again, draining with the clock.</span></li>
+    <li><b>Streak</b><span>Answers in a row multiply it: ×1.25, ×1.5, then ×2.</span></li>
+    <li><b>Overtime</b><span>Bet any part of your score on the last question.</span></li>
+   </ol>
+  </div>
+  <figure class="demo" aria-label="Example of one question's score">
+   <div class="dh"><span>Hockey · Hall of Fame</span><b>Clutch</b><small>Answer: Mike Legg, with 19 seconds left</small></div>
+   <ul><li><span>Hall of Fame question</span><span>300</span></li><li><span>Speed bonus</span><span>+95</span></li><li><span>Streak, 4 in a row</span><span>×2</span></li><li><span>Points</span><span>+790</span></li></ul>
+   <figcaption>One example question</figcaption>
+  </figure>
+ </div></section>
+ <section class="ladder"><div class="wrap">
+  <p class="kick">Where will you land?</p>
+  <h2>Every game ends with a rank</h2>
+  <div class="rungs" id="rungs"></div>
+  <p class="lnote">Points shown for the daily game. Practice ranks scale to the mode.</p>
+ </div></section>
+</div>
+
+<div id="game" class="hide"><div class="wrap">
+ <div class="board" id="board" aria-live="polite">
+  <div class="c"><small>Score</small><strong id="sc">0</strong></div>
+  <div class="c"><small>Question</small><strong id="qn">1 of 7</strong></div>
+  <div class="c"><small>Streak</small><strong class="r" id="mu">×1</strong></div>
+  <div class="c"><small>Time</small><strong id="tm">30</strong></div>
+  <div class="bar" id="bar"></div>
+ </div>
+
+ <div class="card" id="vQ">
+  <div class="ch"><svg class="ico"><use id="qI" href="#i-fp"/></svg><span id="qLg"></span><span class="sp"></span><span class="pill" id="qLv"></span></div>
+  <div class="cb">
+   <p class="qt" id="qTx"></p>
+   <p class="mask hide" id="mask"></p>
+   <div id="typed">
+    <form id="fA" autocomplete="off"><input type="text" id="iA" placeholder="Type your answer" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button class="btn">Lock it in</button></form>
+    <div class="lifes"><button class="btn q" id="bL" type="button">Letter hint · 75%</button><button class="btn q" id="bO" type="button">Show options · 50%</button><button class="btn q" id="bPass" type="button">Pass</button></div>
+   </div>
+   <div class="opts hide" id="opts"></div>
+  </div>
+ </div>
+
+ <div class="card hide" id="vR">
+  <div class="res" id="rBox"><h3 id="rH"></h3><p id="rA"></p></div>
+  <ul class="rc" id="rM"></ul>
+  <p class="fact" id="rF"></p>
+  <div class="foot"><button class="btn" id="bNext">Next question</button></div>
+ </div>
+
+ <div class="card hide" id="vW">
+  <div class="ch"><svg class="ico"><use href="#i-ot"/></svg><span>Overtime</span><span class="sp"></span><span class="pill ot">Final question</span></div>
+  <div class="cb">
+   <h2 style="font-size:36px;margin:0 0 6px;line-height:1.05">How much do you trust your sports IQ?</h2>
+   <p style="color:var(--mut);margin:0">Wager any part of your score. Get it right and the wager is added on top of the question's points. Miss and it's gone.</p>
+   <div class="wv" id="wV">0</div>
+   <input type="range" id="wR" min="0" max="0" value="0" aria-label="Wager amount">
+   <div class="row" style="margin:10px 0 20px"><button class="btn q" data-w="0" type="button">Play it safe</button><button class="btn q" data-w=".5" type="button">Half</button><button class="btn q" data-w="1" type="button">All in</button></div>
+   <button class="btn" id="bW">Lock wager</button>
+  </div>
+ </div>
+
+ <div class="card hide" id="vEnd"><div class="cb final">
+  <div>
+   <p class="kick" id="eLbl"></p>
+   <div class="big" id="eS">0</div>
+   <div class="rank" id="eRk"></div>
+   <p class="grid" id="eG"></p>
+   <div class="row"><button class="btn" id="bShare">Copy result</button><button class="btn q" id="bOther"></button><span class="note" id="cpd"></span></div>
+   <div class="stats" id="eSt"></div>
+  </div>
+  <table id="eT"></table>
+ </div></div>
+</div></div>
+
+<footer><div class="wrap">Knowgame.io prototype · 316 checked questions · Results are saved in this browser only.</div></footer>
+<script>
+{
+const B=[
+['fp','NFL',1,'A final score that has never happened before in NFL history is called what?','Scorigami',[],['Shutout','Oddball','Snowflake score'],'Writer Jon Bois coined it. A handful of brand-new final scores still happen most seasons.'],
+['fp','NFL',1,'The last player picked in the NFL Draft gets what nickname?','Mr. Irrelevant',['mister irrelevant','irrelevant'],['Mr. Overlooked','The Caboose','Last Call'],'Newport Beach, California has thrown him an "Irrelevant Week" party since 1976.'],
+['fp','NFL',2,'Which rarely used NFL play lets a team attempt an untouched free kick for 3 points right after a fair catch?','Fair catch kick',['fair catch free kick','free kick'],['Drop kick','Squib kick','Onside kick'],'The defense must stay 10 yards back. Cameron Dicker made one for the Chargers in December 2024, the first successful one since 1976.'],
+['fp','NFL',2,'Who coined the term "Hail Mary" after a desperation touchdown pass beat Minnesota in the 1975 playoffs?','Roger Staubach',['staubach'],['Fran Tarkenton','Terry Bradshaw','Joe Namath'],'Staubach said he closed his eyes and said a Hail Mary. Drew Pearson made the catch.'],
+['fp','NFL',1,"Franco Harris's deflected-pass touchdown in the 1972 playoffs is known as what?",'Immaculate Reception',[],['Music City Miracle','The Catch','Holy Roller'],'Pittsburgh beat Oakland 13-7 on the play, still one of the most debated catches ever.'],
+['fp','NFL',3,'A 1978 Raiders fumble that was batted forward into the end zone led to a rule that only the fumbling player can advance it late in games. What is that play called?','Holy Roller',[],['Fumblerooski','Sea of Hands','Immaculate Deception'],'Today, on fourth down or after the two-minute warning, only the player who fumbled can recover and advance it.'],
+['fp','NFL',2,'In what year did the sack become an official NFL statistic?','1982',[],['1970','1976','1990'],'Deacon Jones popularized the word "sack" but never got official credit for any of his.'],
+['fp','NFL',3,"The snowy 2001 playoff game between the Patriots and Raiders is named after what since-repealed rule?",'Tuck Rule',['tuck rule game','tuck'],['Catch rule','Force-out rule','Forward progress rule'],'The NFL repealed the tuck rule in 2013.'],
+['fp','NFL',2,'What is the 1967 NFL Championship, played in Green Bay at about minus 13 degrees F, called?','Ice Bowl',[],['Freezer Bowl','Snow Bowl','Tundra Bowl'],'The Freezer Bowl is a different game: Bengals vs Chargers in January 1982.'],
+['fp','NFL',1,"A punt aimed to go out of bounds just before the opponent's goal line is aimed at the what?",'Coffin corner',[],['Red zone','Dead zone','Pylon pocket'],'Pinning a team deep makes a safety or a short field more likely.'],
+['fp','CFL',2,'In Canadian football, what is the 1-point score when a kick goes into the end zone and is not returned out?','Rouge',['single'],['Touche','Coup','Pointe'],'The CFL also uses 3 downs, 12 players a side and a 110-yard field.'],
+['fp','CFL',1,'What trophy goes to the CFL champion?','Grey Cup',[],['Vanier Cup','Calder Cup','Allan Cup'],'The Grey Cup has been awarded since 1909.'],
+['fp','NFL',3,"What's the name of the Titans' lateral kickoff return that beat Buffalo in the January 2000 playoffs?",'Music City Miracle',[],['Minneapolis Miracle','Miracle at the Meadowlands','Immaculate Reception'],'Frank Wycheck threw the lateral across the field to Kevin Dyson.'],
+['fp','NFL',3,'In which season did the NFL move the extra-point snap back to the 15-yard line?','2015',[],['2008','2011','2018'],'Kicks had become nearly automatic from the 2-yard line.'],
+['fc','College football',1,'Which college football award is famous for its stiff-arm pose?','Heisman Trophy',['heisman'],['Maxwell Award','Walter Camp Award','Davey OBrien Award'],'The trophy is modeled on NYU player Ed Smith in 1934.'],
+['fc','College football',2,"Auburn's 109-yard return of a missed field goal to beat Alabama in 2013 is known as what?",'Kick Six',['kick 6'],['Prayer at Jordan-Hare','The Play','Miracle on the Plains'],'Chris Davis caught it in the end zone with one second left in the Iron Bowl.'],
+['fc','College football',2,"The 1982 Cal vs Stanford finish, with five laterals and the Stanford band on the field, is simply called what?",'The Play',[],['The Catch','The Return','The Drive'],"Cal's Kevin Moen ran over a trombone player in the end zone."],
+['fc','College football',1,'What do you call it when a college athlete sits out games for a season without using a year of eligibility?','Redshirt',['redshirting','red shirt'],['Bluechip','Benching','Gap year'],'Since 2018, football players can play up to four games and still redshirt.'],
+['fc','College football',3,'What is the oldest trophy in FBS college football, played for by Michigan and Minnesota?','Little Brown Jug',['brown jug'],['Old Oaken Bucket',"Paul Bunyan's Axe",'Floyd of Rosedale'],'It started in 1903 when Michigan left its water jug behind in Minneapolis.'],
+['fc','College football',2,'Indiana and Purdue play every year for which trophy?','Old Oaken Bucket',['oaken bucket'],['Old Brass Spittoon','Little Brown Jug','Land Grant Trophy'],'The Old Brass Spittoon is real too: Indiana vs Michigan State.'],
+['fc','College football',3,'Since 2021, what happens in college football from the third overtime on?','Alternating two-point conversions',['two point conversions','2 point conversions','two point attempts','2 point attempts','two point conversion','2 point conversion','two pointers','2pt'],['Sudden-death field goals','Drives start at the 50','A coin flip decides'],'Teams must also go for two after a touchdown in the second overtime.'],
+['fc','College football',1,'Which bowl game is nicknamed "The Granddaddy of Them All"?','Rose Bowl',[],['Sugar Bowl','Orange Bowl','Cotton Bowl'],'First played in 1902, it is the oldest bowl game.'],
+['fc','College football',2,'In Ohio State\'s Script Ohio, which band member "dots the i"?','Sousaphone player',['sousaphone','tuba player','tuba','sousaphone player'],['Drum major','Head coach','Brutus the mascot'],'Being picked to dot the i is one of the band\'s highest honors.'],
+['fc','College football',2,'What does Texas A&M call its standing student section, a tradition from E. King Gill in 1922?','12th Man',['twelfth man','12th man','12 man'],['Maroon Wall','Aggie Army','The Corps'],'Gill came down from the press box ready to play if needed.'],
+['fc','College football',3,'Which trophy goes to the winner of the Army, Navy and Air Force football series?',"Commander-in-Chief's Trophy",['commander in chief trophy','commander in chiefs trophy','commander in chief','cic trophy'],["Secretary's Cup",'Liberty Bell Trophy','Patriot Trophy'],'If the three teams split, the holder keeps it.'],
+['fc','U Sports',2,'Which trophy goes to the Canadian university football champion?','Vanier Cup',['vanier'],['Grey Cup','Hec Crighton Trophy','Yates Cup'],'The Hec Crighton goes to the top player, and the Yates Cup is the Ontario conference title.'],
+['fc','College football',3,'What is the trick formation where most of the line shifts far to one side before a kick?','Swinging gate',['swinging gate formation'],['Wishbone','Wildcat','Pistol'],'Teams often use it on extra points to fake into a two-point try.'],
+['bp','NBA',1,'The NBA champion lifts which trophy?',"Larry O'Brien Trophy",['larry obrien','obrien trophy','larry obrien trophy'],['Bill Russell Trophy','Maurice Podoloff Trophy','Naismith Trophy'],'The Bill Russell Trophy goes to the Finals MVP, the Podoloff to the season MVP.'],
+['bp','NBA',2,'Whose owner, Danny Biasone, pushed for the 24-second shot clock in 1954?','Syracuse Nationals',['syracuse','nationals','syracuse nats'],['Rochester Royals','Fort Wayne Pistons','Minneapolis Lakers'],'Biasone picked 24 seconds by dividing 48 minutes by the number of shots in a typical game.'],
+['bp','NBA',1,'Deliberately fouling a poor free-throw shooter is named after which Lakers center?','Hack-a-Shaq',['hack a shaq','shaq','shaquille oneal'],['Wilt Rule','Foul-a-thon','Bad Shaq'],'The tactic is older: Don Nelson used it on Dennis Rodman.'],
+['bp','NBA',3,'In 1974, Nate Thurmond recorded the first official NBA what?','Quadruple-double',['quadruple double','quad double'],['Triple-double','5x5','50-point game'],'Only four players have ever done it: Thurmond, Alvin Robertson, Hakeem Olajuwon and David Robinson.'],
+['bp','NBA',2,'Wilt Chamberlain scored 100 points in 1962 in which Pennsylvania town?','Hershey',['hershey pa','hershey pennsylvania'],['Philadelphia','Pittsburgh','Allentown'],'No TV cameras were there. The famous "100" photo was taken in the locker room.'],
+['bp','NBA',2,'What is the format, named after a professor, that ends a game at a target score instead of with the clock?','Elam Ending',['elam'],['Target Rule','Golden Basket','Final Number'],'Created by Nick Elam, it has been used at the NBA All-Star Game since 2020.'],
+['bp','NBA',3,'Which salary cap exception lets an NBA team go over the cap to re-sign its own veterans?','Bird rights',['bird exception','larry bird exception','bird rule'],['Mid-level exception','Room exception','Rose Rule'],'Named for Larry Bird, whom the Celtics could re-sign while over the cap.'],
+['bp','Basketball',1,'In 1891, James Naismith nailed up what as the first basketball hoops?','Peach baskets',['peach basket','peach'],['Apple crates','Coal buckets','Barrel hoops'],'Someone had to climb a ladder to get the ball out after every basket.'],
+['bp','NBA',2,'Since 2001, what is called when an NBA defender stays in the lane over 3 seconds without guarding anyone?','Defensive three seconds',['defensive 3 seconds','defensive three','defensive 3','defensive three second violation'],['Lane violation','Loose ball foul','Zone violation'],'The penalty is one free throw.'],
+['bp','NBA',3,'The rookie-scale extension that can pay up to 30% of the cap is nicknamed after which 2011 MVP?','Derrick Rose',['rose rule','rose'],['Kevin Durant','LeBron James','Dirk Nowitzki'],'Players qualify through MVP, All-NBA, or Defensive Player of the Year honors.'],
+['bp','NBA',1,'The Euro step was popularized in the NBA by which Argentine guard?','Manu Ginobili',['ginobili','manu'],['Luis Scola','Tony Parker','Pau Gasol'],'Ginobili won four titles with San Antonio.'],
+['bp','FIBA',2,'Which country won the 2023 FIBA Basketball World Cup?','Germany',[],['Serbia','USA','Canada'],'Germany beat Serbia in the final. Canada took bronze.'],
+['bc','NCAA men',1,'In 2018, UMBC became the first 16 seed to beat a 1 seed in the men\'s tournament. Whom did they beat?','Virginia',['uva'],['Villanova','Kansas','Xavier'],'UMBC won 74-54, not even close.'],
+['bc','NCAA men',2,'Which school became the second men\'s 16 seed to beat a 1 seed, stunning Purdue in 2023?','Fairleigh Dickinson',['fdu'],["Saint Peter's",'Oral Roberts','Princeton'],"Saint Peter's made the Elite Eight as a 15 seed the year before."],
+['bc','NCAA',1,'What song plays over the highlight montage after the NCAA men\'s title game?','One Shining Moment',[],['We Are the Champions','Glory Days','Sweet Victory'],'It was written by David Barrett and first aired after the 1987 final.'],
+['bc','NCAA men',2,"Where are the First Four games of the men's tournament played?",'Dayton',['dayton ohio','university of dayton','ud arena'],['Indianapolis','Kansas City','Omaha'],'Dayton has hosted the opening round since 2001.'],
+['bc','NCAA men',2,'How long is each half in NCAA men\'s basketball?','20 minutes',['20','twenty','twenty minutes','20 min'],['12 minutes','15 minutes','24 minutes'],'NCAA women switched to four 10-minute quarters in 2015.'],
+['bc','NCAA',3,'Which rule came to college basketball in 1944, partly because of tall centers like Bob Kurland and George Mikan?','Goaltending',['goal tending','basket interference'],['Three-second rule','Shot clock','Dunk ban'],'Kurland would swat shots away as they came down toward the rim.'],
+['bc','NCAA',3,"College basketball's 1967 dunk ban is nicknamed after which UCLA star?",'Lew Alcindor',['alcindor','alcindor rule','kareem','kareem abdul jabbar'],['Bill Walton','George Mikan','Wilt Chamberlain'],'The dunk came back to college basketball in 1976.'],
+['bc','NCAA men',2,'Who has the most NCAA men\'s basketball titles as a coach?','John Wooden',['wooden'],['Mike Krzyzewski','Adolph Rupp','Dean Smith'],'Wooden won 10 at UCLA, including seven in a row from 1967 to 1973.'],
+['bc','NCAA women',3,'With the 2025 win over South Carolina, how many national titles has UConn women\'s coach Geno Auriemma won?','12',['twelve'],['9','11','14'],'That passed John Wooden for the most by any college basketball coach.'],
+['bc','NCAA',1,'In March, the round with the last 16 teams is nicknamed what?','Sweet 16',['sweet sixteen'],['Elite Eight','Big Dance','Final Four'],'The Elite Eight is next, then the Final Four.'],
+['h','NHL',1,'A goal, an assist and a fight in the same game is called a what?','Gordie Howe hat trick',['gordie howe','howe hat trick'],['Natural hat trick','Broad Street triple','Mr. Hockey special'],'Funny enough, Howe himself only did it twice.'],
+['h','NHL',2,'The area behind the net where NHL goalies can play the puck is nicknamed what?','Trapezoid',['the trapezoid'],['The slot','The crease','The paint'],'It arrived in 2005 and is often called the Brodeur rule.'],
+['h','NHL',3,'Name the 42-year-old Zamboni driver who won an NHL game in goal for Carolina in 2020.','David Ayres',['ayres','dave ayres'],['Scott Foster','Jorge Alves','Tom Hodges'],"He beat Toronto as an emergency backup goalie (EBUG). Scott Foster was the Blackhawks' accountant EBUG in 2018."],
+['h','Hockey',1,"What do you call the gap between a goalie's leg pads?",'Five-hole',['five hole','5 hole','5-hole'],['Top shelf','Glove side','Blocker side'],'Holes one through four are the corners of the net.'],
+['h','NCAA hockey',3,'"The Michigan" lacrosse-style goal is named for a 1996 NCAA tournament goal by which player?','Mike Legg',['legg'],['Red Berenson','Brendan Morrison','Trevor Zegras'],'Legg scored it against Minnesota.'],
+['h','NCAA hockey',1,'The top NCAA men\'s hockey player wins which award?','Hobey Baker Award',['hobey baker','hobey'],['Patty Kazmaier Award','Hart Trophy','Lady Byng Trophy'],'The Patty Kazmaier Award is the women\'s version.'],
+['h','NCAA hockey',2,'Which February tournament is played by Boston College, BU, Harvard and Northeastern?','Beanpot',['the beanpot'],['Frozen Four','Ice Breaker','Great Lakes Invitational'],'It started in 1952 and is played at TD Garden.'],
+['h','NHL',1,'What do Detroit Red Wings fans throw on the ice during the playoffs?','Octopus',['octopi','octopuses'],['Rats','Catfish','Hats'],'Eight arms for the eight wins it once took to win the Cup, back in 1952.'],
+['h','NHL',2,'Which trophy goes to the playoff MVP?','Conn Smythe Trophy',['conn smythe','smythe'],['Hart Trophy','Vezina Trophy','Ted Lindsay Award'],'It can go to a player on the losing team, and has six times.'],
+['h','NHL',2,'Three straight goals by one player, with no one else scoring in between, is a what?','Natural hat trick',['natural'],['Pure hat trick','Clean sweep','Gordie Howe hat trick'],'Fans throw hats on the ice for any hat trick.'],
+['h','Olympics',3,'Where was the 1980 "Miracle on Ice" game played?','Lake Placid',['lake placid ny','lake placid new york'],['Squaw Valley','Sarajevo','Calgary'],'The USA beat the Soviet Union 4-3, then beat Finland for gold.'],
+['h','Hockey',1,'The ice resurfacing machine is named after its inventor, Frank who?','Zamboni',['frank zamboni'],['Olmsted','Toro','Kubota'],'He built the first one in 1949 for his rink in Paramount, California.'],
+['h','NHL',2,'Which trophy goes to the NHL regular-season goals leader?','Rocket Richard Trophy',['maurice richard trophy','richard trophy','rocket richard','maurice rocket richard trophy'],['Art Ross Trophy','Hart Trophy','Calder Trophy'],'The Art Ross goes to the points leader instead.'],
+['s','Soccer',1,'A penalty chipped softly down the middle is named after which Czech player?','Panenka',['antonin panenka'],['Cruyff','Zidane','Puskas'],'He did it to win the Euro 1976 final against West Germany.'],
+['s','Soccer',2,'A goal scored directly from a corner kick is called what?','Olympic goal',['gol olimpico','olimpico','olympico','olympic'],['Banana goal','Rainbow goal','Corner strike'],'Named after Argentina\'s Cesareo Onzari scored one against Olympic champion Uruguay in 1924.'],
+['s','Soccer',1,'Kicking the ball by wrapping your kicking leg behind your standing leg is called a what?','Rabona',[],['Elastico','Rainbow flick','Scorpion kick'],'It comes from Argentine slang for skipping school.'],
+['s','Soccer',3,'Which extra-time rule ended the game if a team led after the first 15-minute half?','Silver goal',[],['Golden goal','Sudden death','Bronze rule'],'Greece won the Euro 2004 semifinal on one, the only time it ever decided a major tournament game.'],
+['s','Premier League',1,'Which Arsenal side went the 2003-04 Premier League season unbeaten?','Invincibles',['the invincibles'],['Untouchables','Crazy Gang','Immortals'],'They finished with 26 wins and 12 draws.'],
+['s','Argentina',2,'Which two clubs play the Superclasico in Argentina?','Boca Juniors and River Plate',['boca vs river'],['Racing and Independiente','Rosario and Newells','San Lorenzo and Huracan'],'The other pairs are real derbies too, just not the Superclasico.',['boca','river']],
+['s','Scotland',2,"Glasgow's Celtic vs Rangers rivalry is known as the what?",'Old Firm',['old firm derby'],['Auld Enemy','Clyde Clash','Glasgow Classic'],'The Auld Enemy is Scotland vs England.'],
+['s','World Cup',2,'At which World Cup were yellow and red cards first used?','1970',['mexico 1970','1970 mexico'],['1962','1966','1974'],'The idea came from referee Ken Aston, waiting at a London traffic light.'],
+['s','World Cup',3,'Which referee invented yellow and red cards, inspired by a traffic light?','Ken Aston',['aston'],['Stanley Rous','Pierluigi Collina','Howard Webb'],'He was fixing confusion from England vs Argentina at the 1966 World Cup.'],
+['s','World Cup',3,'Who scored the fastest goal in World Cup history, 11 seconds in, in 2002?','Hakan Sukur',['sukur','hakan'],['Bryan Robson','Clint Dempsey','Vaclav Masek'],'Turkey beat South Korea in the third-place game.'],
+['s','CONMEBOL',2,"What is South America's top club competition?",'Copa Libertadores',['libertadores'],['Copa America','Copa Sudamericana','Recopa'],'Independiente has won it the most, seven times.'],
+['s','Soccer',1,'When a team keeps the other side from scoring, it keeps a what?','Clean sheet',['clean sheets','shutout'],['White wall','Blank card','Zero book'],'It is credited to the goalkeeper and the defense.'],
+['s','World Cup',2,'The Cruyff turn first wowed the world at which World Cup?','1974',['west germany 1974','1974 west germany'],['1970','1978','1982'],'He used it to beat Sweden defender Jan Olsson.'],
+['s','NCAA soccer',3,'Which award goes to the top player in NCAA Division I soccer?','Hermann Trophy',['mac hermann trophy','mac hermann','hermann'],['Hobey Baker Award','Golden Boot','Wooden Award'],'There is a men\'s and a women\'s Hermann Trophy every year.'],
+['s','Serie A',2,'The Milan derby is the Derby della what, after the statue atop the cathedral?','Madonnina',['derby della madonnina'],['Duomo','Scala','Brera'],'AC Milan and Inter share the San Siro.'],
+['s','Soccer',3,'Which German term for pressing right after you lose the ball is tied to Jurgen Klopp?','Gegenpressing',['gegenpress','counterpressing','counter pressing'],['Raumdeuter','Catenaccio','Totaalvoetbal'],'Klopp called it the best playmaker there is.']
+].map((r,i)=>({id:i,cat:r[0],lg:r[1],lv:r[2],q:r[3],a:r[4],alt:r[5],bad:r[6],f:r[7],kw:r[8]}));
+
+const B2=[
+["fp","NFL",1,"Which team won Super Bowl I?","Green Bay Packers",["packers","green bay"],["Kansas City Chiefs","Dallas Cowboys","New York Jets"],"Green Bay beat Kansas City 35-10 in January 1967."],
+["fp","NFL",1,"Which team had the NFL's only perfect season including the Super Bowl?","1972 Miami Dolphins",["dolphins","miami","miami dolphins"],["2007 New England Patriots","1985 Chicago Bears","1962 Green Bay Packers"],"They went 17-0. The 2007 Patriots went 18-0 before losing Super Bowl XLII."],
+["fp","NFL",1,"When the offense lines up to kneel and run out the clock, what is that formation called?","Victory formation",["victory","kneel down","kneeldown"],["Wildcat","Shotgun","Pistol"],"Teams keep extra blockers back in case of a fumble."],
+["fp","NFL",2,"Buddy Ryan's famous 1985 Bears defense was named after a safety's jersey number. What was it called?","46 defense",["46","forty six","46 defence"],["Tampa 2","Orange Crush","Cover 0"],"It was named for safety Doug Plank, who wore No. 46."],
+["fp","NFL",1,"Pittsburgh's 1970s defense was nicknamed the what?","Steel Curtain",[],["Purple People Eaters","Doomsday Defense","Fearsome Foursome"],"The Steelers won four Super Bowls in six seasons from 1974 to 1979."],
+["fp","NFL",2,"The Minnesota Vikings' 1970s defensive line was nicknamed the what?","Purple People Eaters",["purple people eater"],["Steel Curtain","Orange Crush","Fearsome Foursome"],"The name came from a 1958 novelty song."],
+["fp","NFL",3,"What was the New York Jets' early-1980s defensive line nicknamed?","New York Sack Exchange",["sack exchange"],["Gang Green Wall","Broadway Blitz","Meadowlands Mob"],"Mark Gastineau's sack dance helped get celebrations limited."],
+["fp","NFL",2,"Who holds the NFL record for career rushing yards?","Emmitt Smith",["emmitt"],["Walter Payton","Barry Sanders","Frank Gore"],"Smith finished with 18,355 yards, mostly with Dallas."],
+["fp","NFL",1,"Who has the most Super Bowl wins as a player?","Tom Brady",["brady"],["Charles Haley","Joe Montana","Terry Bradshaw"],"Brady won seven. Charles Haley is second with five."],
+["fp","NFL",2,"A play that looks like a pass, then turns into a handoff to the running back, is called a what?","Draw play",["draw"],["Screen pass","Sweep","Counter"],"It works best against a pass rush that is coming hard."],
+["fp","NFL",2,"What do you call a defensive lineman lined up directly over the center?","Nose tackle",["nose guard","nose"],["Three-technique","Mike linebacker","Edge rusher"],"Nose tackles anchor 3-4 defenses."],
+["fp","NFL",3,"A defensive tackle lined up on the outside shoulder of a guard plays what technique?","Three-technique",["3 technique","three tech","3 tech"],["Zero-technique","Five-technique","Nine-technique"],"Warren Sapp and Aaron Donald made the 3-tech famous."],
+["fp","NFL",2,"In which city is the Pro Football Hall of Fame?","Canton",["canton ohio"],["Akron","Green Bay","Indianapolis"],"The NFL was founded in Canton in 1920."],
+["fp","NFL",3,"Which Packers player did the first Lambeau Leap in 1993?","LeRoy Butler",["butler","leroy butler"],["Brett Favre","Reggie White","Sterling Sharpe"],"Butler scored on a fumble return against the Raiders and jumped into the stands."],
+["fp","NFL",2,"Which franchise has the most Super Bowl appearances?","New England Patriots",["patriots","new england"],["Pittsburgh Steelers","Dallas Cowboys","Denver Broncos"],"Most of them came with Tom Brady and Bill Belichick."],
+["fp","NFL",1,"Which NFL team is owned by its fans as shareholders?","Green Bay Packers",["packers","green bay"],["Chicago Bears","Buffalo Bills","Cleveland Browns"],"League rules now ban other teams from doing the same."],
+["fp","NFL",3,"In the 1968 'Heidi Game', NBC cut away to a movie before which two teams finished?","Jets and Raiders",["raiders and jets"],["Colts and Packers","Chiefs and Bills","Giants and Eagles"],"Oakland scored twice in the final minute while viewers watched Heidi.",["jets","raiders"]],
+["fp","NFL",2,"Which quarterback was drafted one spot after Peyton Manning in 1998?","Ryan Leaf",["leaf"],["Tim Couch","Akili Smith","Cade McNown"],"Leaf is often called one of the biggest busts in draft history."],
+["fp","NFL",2,"Which 49ers receiver made 'The Catch' to win the January 1982 NFC Championship?","Dwight Clark",["clark"],["Jerry Rice","Freddie Solomon","Roger Craig"],"Joe Montana threw it while rolling right against Dallas."],
+["fp","NFL",2,"John Elway's 98-yard 'The Drive' in the 1986 AFC title game came against which team?","Cleveland Browns",["browns","cleveland"],["Oakland Raiders","Pittsburgh Steelers","Miami Dolphins"],"Denver won in overtime and went to the Super Bowl."],
+["fp","NFL",3,"In 'The Fumble' of the 1987 AFC title game, which Browns running back lost the ball near the goal line?","Earnest Byner",["byner"],["Kevin Mack","Bernie Kosar","Ozzie Newsome"],"Denver beat Cleveland in the AFC title game for the second straight year."],
+["fp","NFL",2,"Who caught the 'Philly Special' touchdown in Super Bowl LII?","Nick Foles",["foles"],["Trey Burton","Carson Wentz","Zach Ertz"],"Tight end Trey Burton threw it to his quarterback."],
+["fp","NFL",2,"What is Stefon Diggs's walk-off touchdown in the January 2018 playoffs called?","Minneapolis Miracle",[],["Music City Miracle","Miracle at the Meadowlands","Holy Roller"],"It was the first playoff game to end on a touchdown in regulation as time ran out."],
+["fp","NFL",1,"How many points is a safety worth?","2",["two"],["1","3","6"],"The team that scores it also gets the ball back on a free kick."],
+["fp","NFL",2,"How many yards is an NFL defensive holding penalty?","5 yards",["5","five","five yards"],["10 yards","15 yards","3 yards"],"It also comes with an automatic first down."],
+["fp","NFL",2,"Which wild 13-second playoff game in January 2022 led the NFL to give both teams a possession in overtime?","Bills vs Chiefs",["chiefs vs bills"],["Buccaneers vs Rams","Bengals vs Titans","Packers vs 49ers"],"The rule covered the playoffs from 2022 and the regular season from 2024.",["bills","chiefs"]],
+["fp","NFL",3,"The NFL's 'dynamic kickoff', adopted in 2024, was borrowed from which league?","XFL",[],["USFL","CFL","AAF"],"It lines up the kicking and receiving teams just 5 yards apart."],
+["fp","NFL",1,"What is the Eagles' famous quarterback sneak with teammates pushing from behind called?","Tush Push",["brotherly shove"],["Bush Push","Hip Drop","Philly Special"],"NFL owners voted narrowly not to ban it in 2025."],
+["fp","CFL",2,"How many downs does a CFL team get to make 10 yards?","3",["three"],["4","5","2"],"That is why passing is so big in Canadian football."],
+["fp","CFL",2,"How many players per side are on the field in Canadian football?","12",["twelve"],["11","13","10"],"The extra player is usually another receiver or defensive back."],
+["fp","CFL",3,"Which CFL team has won the most Grey Cups?","Toronto Argonauts",["argonauts","argos","toronto"],["Edmonton Elks","Montreal Alouettes","Winnipeg Blue Bombers"],"The Argos have 19, the most recent in 2024."],
+["fp","NFL",2,"A fifth defensive back brought in for pass coverage is called a what?","Nickelback",["nickel","nickel back","nickel corner"],["Dimeback","Rover","Quarter"],"Five defensive backs, like five cents in a nickel."],
+["fp","NFL",3,"A sixth defensive back brought in for coverage is called a what?","Dimeback",["dime","dime back"],["Nickelback","Penny","Quarter back"],"Two nickels make a dime."],
+["fp","NFL",2,"Which stadium set the Guinness record for loudest outdoor crowd, at 142.2 decibels in 2014?","Arrowhead Stadium",["arrowhead","geha field at arrowhead"],["Lumen Field","Lambeau Field","Soldier Field"],"Seattle's fans had held the record before Kansas City took it back."],
+["fp","NFL",1,"In football, what does PAT stand for?","Point after touchdown",["point after","point after try"],["Pass attempt total","Play after timeout","Penalty against team"],"It is also called the extra point or the try."],
+["fp","NFL",3,"In which season did the NFL first allow the two-point conversion?","1994",[],["1988","1999","1978"],"College football had used it since 1958, and the AFL had it in the 1960s."],
+["fp","NFL",2,"Which Steelers defensive tackle's famous Coke commercial aired in 1979?","Mean Joe Greene",["joe greene","greene"],["Jack Lambert","L.C. Greenwood","Mel Blount"],"A kid gives him a Coke and he tosses back his jersey."],
+["fp","NFL",3,"What is the last pick of the NFL Draft's annual party in Newport Beach called?","Irrelevant Week",["irrelevant week"],["Last Call Week","Draft Hangover","Mr. Irrelevant Bowl"],"The pick also receives the Lowsman Trophy, a parody of the Heisman."],
+["fc","College football",1,"The Iron Bowl is Alabama against which school?","Auburn",["auburn tigers"],["LSU","Tennessee","Georgia"],"It is named for Birmingham's history in steel making."],
+["fc","College football",1,"Which two schools play in the Red River Rivalry?","Texas and Oklahoma",["oklahoma and texas"],["Texas and Texas A&M","Oklahoma and Oklahoma State","Arkansas and LSU"],"It is played every October at the Cotton Bowl in Dallas, during the State Fair.",["texas","oklahoma"]],
+["fc","College football",1,"In college football, 'The Game' is Michigan against which school?","Ohio State",["osu","ohio st","the ohio state university"],["Michigan State","Notre Dame","Penn State"],"It is usually the last game of the regular season."],
+["fc","College football",2,"Minnesota and Wisconsin play for which trophy?","Paul Bunyan's Axe",["paul bunyans axe","axe","bunyan's axe"],["Floyd of Rosedale","Little Brown Jug","Old Oaken Bucket"],"It is the most-played rivalry in FBS."],
+["fc","College football",3,"Minnesota and Iowa play for a bronze pig named what?","Floyd of Rosedale",["floyd"],["Wilbur","Babe","Hogzilla"],"It began with a bet between the two states' governors in 1935."],
+["fc","College football",2,"Who is the only player to win the Heisman Trophy twice?","Archie Griffin",["griffin"],["Tim Tebow","Herschel Walker","Doug Flutie"],"The Ohio State running back won in 1974 and 1975."],
+["fc","College football",1,"Which school's stadium in Baton Rouge is nicknamed Death Valley?","LSU",["louisiana state"],["Clemson","Auburn","Florida"],"Clemson's stadium is also called Death Valley."],
+["fc","College football",1,"Which stadium is nicknamed 'The Big House'?","Michigan Stadium",["michigan"],["Beaver Stadium","Ohio Stadium","Neyland Stadium"],"It holds over 107,000 people, the biggest in the US."],
+["fc","College football",2,"Clemson players rub what before running down the hill into the stadium?","Howard's Rock",["howards rock","the rock"],["Tiger Paw","Lucky Brick","Hill Stone"],"Coach Frank Howard told players not to touch it unless they planned to give 110%."],
+["fc","College football",3,"Notre Dame's mural on the library, visible over the stadium, is nicknamed what?","Touchdown Jesus",[],["Fair Catch Corby","First Down Moses","Golden Dome"],"Fair Catch Corby and First Down Moses are statues on campus."],
+["fc","College football",2,"Who won the first 12-team College Football Playoff, in January 2025?","Ohio State",["osu","ohio st","the ohio state university"],["Notre Dame","Texas","Penn State"],"Ohio State beat Notre Dame 34-23."],
+["fc","College football",1,"How many teams made the College Football Playoff when it expanded in the 2024 season?","12",["twelve"],["8","16","6"],"It started with four teams in the 2014 season."],
+["fc","College football",2,"The Egg Bowl is Ole Miss against which school?","Mississippi State",["miss state","mississippi st","msu"],["Southern Miss","LSU","Alabama"],"The trophy is a golden football that looks like an egg."],
+["fc","College football",3,"The Florida vs Georgia game in Jacksonville was long nicknamed the World's Largest Outdoor what?","Cocktail Party",["cocktail party"],["Tailgate","Barbecue","Fish Fry"],"It has been played in Jacksonville almost every year since 1933."],
+["fc","College football",3,"Which two HBCUs play in the Bayou Classic?","Grambling State and Southern",["southern and grambling"],["Jackson State and Alcorn State","Florida A&M and Bethune-Cookman","Howard and Hampton"],"It is played in New Orleans every Thanksgiving weekend.",["grambling","southern"]],
+["fc","College football",1,"A player who joins a college team without an athletic scholarship is called a what?","Walk-on",["walk on","walkon"],["Redshirt","Greyshirt","Grad transfer"],"Baker Mayfield walked on at both Texas Tech and Oklahoma."],
+["fc","College football",1,"What is the NCAA database where athletes enter their names to switch schools?","Transfer portal",["portal","the portal"],["Free agency","Waiver wire","Draft pool"],"It launched in October 2018."],
+["fc","College football",1,"In college sports, what does NIL stand for?","Name, image and likeness",["name image likeness"],["National Incentive League","Next in line","Name in lights"],"Athletes have been allowed to earn NIL money since July 2021.",["name","image","likeness"]],
+["fc","College football",2,"Which FCS team stunned No. 5 Michigan at the Big House in 2007?","Appalachian State",["app state","appalachian st"],["Boise State","Georgia Southern","North Dakota State"],"App State blocked a field goal on the last play to win 34-32."],
+["fc","College football",3,"Boise State won the 2007 Fiesta Bowl over Oklahoma with a two-point conversion on which trick play?","Statue of Liberty",["statue of liberty play","statue"],["Hook and lateral","Fumblerooski","Philly Special"],"They had also used a hook and lateral to tie the game late."],
+["fc","College football",1,"What color is Boise State's famous football field?","Blue",[],["Red","Gray","Black"],"The blue turf went in back in 1986."],
+["fc","College football",1,"Who coached Alabama to six national titles from 2009 to 2020?","Nick Saban",["saban"],["Bear Bryant","Kirby Smart","Gene Stallings"],"Saban also won one at LSU, for seven in all."],
+["fc","College football",2,"Who holds the record for most wins in major college football, with 409?","Joe Paterno",["paterno","joepa"],["Bobby Bowden","Bear Bryant","Nick Saban"],"He coached Penn State from 1966 to 2011."],
+["fc","College football",3,"Which school's flag has appeared at more than 300 straight College GameDay shows since 2003?","Washington State",["wsu","wazzu","washington st"],["Oregon","Texas A&M","Ole Miss"],"Fans call the flag Ol' Crimson."],
+["fc","College football",1,"Which bowl game is played in New Orleans?","Sugar Bowl",[],["Cotton Bowl","Orange Bowl","Peach Bowl"],"It has been played since 1935."],
+["fc","College football",2,"Which bowl game is played in the Miami area?","Orange Bowl",[],["Peach Bowl","Fiesta Bowl","Citrus Bowl"],"It is played at Hard Rock Stadium in Miami Gardens."],
+["fc","College football",3,"Lehigh vs Lafayette, the most-played rivalry in college football, is simply called what?","The Rivalry",["rivalry"],["The Game","The Brawl","The Classic"],"They have played every year since 1884, except 1896."],
+["fc","College football",2,"Which school's fight song is 'Ramblin' Wreck'?","Georgia Tech",["gt","georgia institute of technology"],["Georgia","Virginia Tech","Texas Tech"],"The Ramblin' Wreck is also a 1930 Ford Model A that leads the team out."],
+["fc","College football",2,"In college football, what happens to a player called for targeting?","Ejection",["ejected","disqualified","disqualification","thrown out"],["Season suspension","Loss of down","Two-game ban"],"If it happens in the second half, they also miss the first half of the next game."],
+["fc","College football",1,"How many feet must a college receiver get in bounds to make a catch?","1",["one","one foot","1 foot"],["2","3","0"],"The NFL requires two."],
+["fc","College football",3,"Which award for college football's top quarterback is named after a TCU passer?","Davey O'Brien Award",["davey obrien","obrien"],["Johnny Unitas Golden Arm","Maxwell Award","Manning Award"],"O'Brien won the Heisman in 1938."],
+["fc","College football",2,"Which trophy goes to the best defensive player in college football?","Bronko Nagurski Trophy",["nagurski","bronko nagurski"],["Outland Trophy","Butkus Award","Jim Thorpe Award"],"The Butkus goes to the top linebacker and the Thorpe to the top defensive back."],
+["fc","College football",3,"The Outland Trophy honors college football's best what?","Interior lineman",["lineman","interior linemen","linemen","offensive lineman","defensive lineman"],["Linebacker","Kicker","Tight end"],"It has been given since 1946."],
+["fc","College football",3,"Which award goes to college football's best kicker?","Lou Groza Award",["groza","lou groza"],["Ray Guy Award","Jim Thorpe Award","Doak Walker Award"],"The Ray Guy Award goes to the best punter."],
+["fc","College football",2,"Which FCS school won five straight national titles from 2011 to 2015?","North Dakota State",["ndsu","north dakota st"],["Montana","South Dakota State","James Madison"],"The Bison have won 10 FCS titles in all."],
+["fc","College football",1,"Uga, a white bulldog, is the mascot of which school?","Georgia",["uga","university of georgia"],["Mississippi State","Yale","Fresno State"],"Each Uga has come from the same family's line of dogs."],
+["fc","College football",2,"At which school does Chief Osceola plant a flaming spear at midfield?","Florida State",["fsu","florida st"],["Florida","Miami","Illinois"],"It is done with the support of the Seminole Tribe of Florida."],
+["fc","College football",2,"The 2005 'Bush Push' helped USC beat which team?","Notre Dame",["irish","fighting irish"],["Texas","UCLA","Oregon"],"Reggie Bush shoved Matt Leinart into the end zone on the last play."],
+["fc","College football",3,"When the Pac-12 lost 10 schools in 2024, which two schools stayed?","Oregon State and Washington State",["washington state and oregon state"],["Oregon and Washington","Stanford and Cal","Utah and Colorado"],"They kept the conference alive while it rebuilt.",["oregon state","washington state"]],
+["bp","NBA",1,"Who is the NBA's career scoring leader?","LeBron James",["lebron"],["Kareem Abdul-Jabbar","Karl Malone","Michael Jordan"],"LeBron passed Kareem in February 2023."],
+["bp","NBA",1,"How many seconds is the NBA shot clock?","24",["twenty four","24 seconds"],["30","35","20"],"The NCAA uses 30 seconds."],
+["bp","NBA",1,"How many teams are in the NBA?","30",["thirty"],["28","32","29"],"Fifteen play in each conference."],
+["bp","NBA",2,"Which team went 73-9 in 2015-16, the best record ever?","Golden State Warriors",["warriors","golden state"],["Chicago Bulls","Boston Celtics","San Antonio Spurs"],"The Warriors then lost the Finals to Cleveland after leading 3-1."],
+["bp","NBA",2,"Which Hall of Famer is said to be the model for the NBA logo?","Jerry West",["west"],["Bob Cousy","Elgin Baylor","Oscar Robertson"],"The logo has never been officially confirmed as him."],
+["bp","NBA",2,"How many NBA titles did Bill Russell win as a player?","11",["eleven"],["8","10","13"],"That is the most by any player in North American major pro sports."],
+["bp","EuroLeague",3,"Which club has won the most EuroLeague titles?","Real Madrid",["madrid"],["CSKA Moscow","Olympiacos","Panathinaikos"],"Real Madrid's 11th title came in 2023."],
+["bp","WNBA",2,"Who threw down the WNBA's first dunk, in 2002?","Lisa Leslie",["leslie"],["Candace Parker","Brittney Griner","Sheryl Swoopes"],"She did it for the Los Angeles Sparks."],
+["bp","WNBA",1,"Which WNBA team drafted Caitlin Clark first overall in 2024?","Indiana Fever",["fever","indiana"],["Chicago Sky","Las Vegas Aces","Dallas Wings"],"She won Rookie of the Year that season."],
+["bp","NBA",1,"Which NBA award goes to the best player coming off the bench?","Sixth Man of the Year",["sixth man","6th man","6th man of the year"],["Most Improved Player","Clutch Player of the Year","Hustle Award"],"Jamal Crawford, Lou Williams and Kevin McHale won it more than once."],
+["bp","NBA",3,"Which NBA award did De'Aaron Fox win the first time it was given, in 2023?","Clutch Player of the Year",["clutch player","clutch"],["Hustle Award","Sportsmanship Award","Twyman-Stokes Award"],"The trophy is named after Jerry West."],
+["bp","NBA",3,"Since 2022, the NBA MVP trophy has been named after whom?","Michael Jordan",["jordan","mj"],["Maurice Podoloff","Bill Russell","Larry Bird"],"It was called the Maurice Podoloff Trophy before that."],
+["bp","NBA",2,"What is the NBA's in-season tournament called?","NBA Cup",["emirates nba cup","in season tournament","in season tournament cup"],["Commissioner's Cup","Naismith Cup","Larry O'Brien Cup"],"The Lakers won the first one in 2023. The WNBA has its own Commissioner's Cup."],
+["bp","NBA",2,"In the NBA play-in tournament, teams finishing 7th through what place compete?","10th",["10","tenth"],["8th","9th","12th"],"They play for the 7th and 8th playoff seeds."],
+["bp","NBA",2,"Who is the NBA's career assists leader?","John Stockton",["stockton"],["Chris Paul","Jason Kidd","Magic Johnson"],"He also leads in career steals."],
+["bp","NBA",3,"Who is the NBA's career leader in blocked shots?","Hakeem Olajuwon",["olajuwon","hakeem","akeem olajuwon"],["Dikembe Mutombo","Kareem Abdul-Jabbar","Mark Eaton"],"Blocks have only been counted since 1973-74."],
+["bp","NBA",1,"Which center became famous for wagging his finger after blocking a shot?","Dikembe Mutombo",["mutombo","deke"],["Ben Wallace","Manute Bol","Shaquille O'Neal"],"He won Defensive Player of the Year four times."],
+["bp","NBA",2,"The 2004 'Malice at the Palace' brawl involved which two teams?","Pacers and Pistons",["pistons and pacers"],["Knicks and Heat","Celtics and Lakers","Bulls and Knicks"],"Ron Artest was suspended for the rest of the season.",["pacers","pistons"]],
+["bp","NBA",1,"The tough late-1980s Detroit Pistons were nicknamed the what?","Bad Boys",[],["Showtime","Lob City","Grit and Grind"],"They won back-to-back titles in 1989 and 1990."],
+["bp","NBA",2,"Which team's fast style under Mike D'Antoni was called 'Seven Seconds or Less'?","Phoenix Suns",["suns","phoenix"],["Golden State Warriors","Denver Nuggets","Sacramento Kings"],"Steve Nash won two MVPs running it."],
+["bp","NBA",1,"The Lakers' 1980s fast-break era with Magic Johnson was nicknamed what?","Showtime",["show time"],["Bad Boys","Run TMC","Lob City"],"They won five titles in the 1980s."],
+["bp","NBA",2,"Which team was nicknamed 'Lob City' with Chris Paul and Blake Griffin?","Los Angeles Clippers",["clippers","la clippers"],["Los Angeles Lakers","Atlanta Hawks","Oklahoma City Thunder"],"DeAndre Jordan was on the receiving end of many of those lobs."],
+["bp","NBA",3,"Which team had the 'Run TMC' trio of Tim Hardaway, Mitch Richmond and Chris Mullin?","Golden State Warriors",["warriors","golden state"],["Sacramento Kings","Miami Heat","Orlando Magic"],"The name played on the rap group Run-DMC."],
+["bp","NBA",2,"'Grit and Grind' was the identity of which team?","Memphis Grizzlies",["grizzlies","memphis"],["Detroit Pistons","Utah Jazz","Indiana Pacers"],"Zach Randolph and Marc Gasol led it in the 2010s."],
+["bp","NBA",3,"In basketball, what is a 'hockey assist'?","The pass before the assist",["pass before the assist","secondary assist","the pass that leads to the assist","pass before assist"],["An assist on a dunk","A pass off the backboard","A full-court outlet pass"],"The NBA started tracking it as a secondary assist."],
+["bp","NBA",3,"A player who logs 1 minute and zeros in every other column has what joke stat line?","Trillion",["a trillion"],["Goose egg","Zero-zero","Bagel"],"A 1 followed by all those zeros looks like a trillion."],
+["bp","NBA",2,"In a box score, what does DNP-CD stand for?","Did not play, coach's decision",["did not play coaches decision","did not play coach decision"],["Did not practice, cleared doctor","Day not played, conflict day","Draft not picked, cut down"],"It means the player was healthy but stayed on the bench.",["did not play","coach"]],
+["bp","Olympics",2,"Which country beat the USA in the disputed 1972 Olympic final?","Soviet Union",["ussr","soviets","the soviet union"],["Yugoslavia","Cuba","Brazil"],"The US players refused their silver medals."],
+["bp","Olympics",3,"Which country won Olympic men's basketball gold in 2004, beating the USA in the semifinals?","Argentina",[],["Italy","Lithuania","Spain"],"Manu Ginobili led the team, nicknamed the Golden Generation."],
+["bp","Olympics",1,"The 1992 US Olympic men's basketball team was nicknamed what?","Dream Team",["the dream team"],["Redeem Team","Fab Five","Super Team"],"It was the first Olympics where NBA players could play."],
+["bp","Olympics",2,"The 2008 US Olympic men's basketball team was nicknamed what?","Redeem Team",["the redeem team"],["Dream Team","Banner Team","Fab Five"],"They won gold in Beijing after a bronze in 2004."],
+["bp","NBA",1,"Who scored 81 points in a 2006 game against Toronto?","Kobe Bryant",["kobe"],["Michael Jordan","Shaquille O'Neal","Tracy McGrady"],"It is the second-highest total in NBA history."],
+["bp","NBA",1,"Who has made the most 3-pointers in NBA history?","Stephen Curry",["steph curry","curry","steph"],["Ray Allen","James Harden","Reggie Miller"],"He passed Ray Allen in December 2021."],
+["bp","NBA",2,"Who was the first unanimous MVP in NBA history?","Stephen Curry",["steph curry","curry","steph"],["LeBron James","Shaquille O'Neal","Michael Jordan"],"He got all 131 first-place votes in 2016."],
+["bp","NBA",2,"In the last two minutes, what can an NBA team do after calling a timeout?","Advance the ball",["advance","advance it","advance the ball to the frontcourt","frontcourt"],["Pick who inbounds","Reset the shot clock","Shoot free throws"],"The ball is inbounded from the frontcourt line."],
+["bp","NBA",3,"How many points per game did Wilt Chamberlain average in 1961-62?","50.4",["50","50 4"],["44.8","37.1","41.5"],"He also averaged over 48 minutes a game that season."],
+["bc","NCAA men",1,"How many teams are in the NCAA men's tournament field?","68",["sixty eight"],["64","72","65"],"It went from 64 to 68 in 2011 with the First Four."],
+["bc","NCAA men",1,"Which school has the most NCAA men's basketball titles?","UCLA",["bruins"],["Kentucky","North Carolina","Duke"],"UCLA has 11, 10 of them under John Wooden."],
+["bc","NCAA men",2,"Which school won back-to-back men's titles in 2023 and 2024?","UConn",["connecticut","huskies"],["Florida","Duke","Kansas"],"They won all 12 tournament games over those two runs by double digits."],
+["bc","NCAA men",2,"Who won the 2025 NCAA men's basketball title?","Florida",["gators","florida gators"],["Houston","Duke","Auburn"],"Florida beat Houston 65-63."],
+["bc","NCAA women",2,"Which school finished 38-0 to win the 2024 women's title?","South Carolina",["gamecocks"],["Iowa","LSU","UConn"],"They beat Caitlin Clark's Iowa in the final."],
+["bc","NCAA women",2,"Who holds the NCAA Division I career scoring record, men or women?","Caitlin Clark",["clark"],["Pete Maravich","Kelsey Plum","Sabrina Ionescu"],"She finished at Iowa with 3,951 points."],
+["bc","NCAA men",2,"'Pistol Pete' Maravich set the men's career scoring record at which school?","LSU",["louisiana state"],["Kentucky","Tulane","Louisiana Tech"],"He averaged 44.2 points a game without a 3-point line."],
+["bc","NCAA men",2,"Christian Laettner's 1992 buzzer-beater for Duke beat which team?","Kentucky",["uk","wildcats"],["UNLV","Michigan","Indiana"],"He went 10 for 10 from the field and 10 for 10 at the line."],
+["bc","NCAA men",1,"Michigan's 1991 recruiting class was nicknamed what?","Fab Five",["the fab five"],["Dream Team","Phi Slama Jama","Big Five"],"They reached two straight finals as freshmen and sophomores."],
+["bc","NCAA men",2,"Which school's early-1980s dunking teams were called 'Phi Slama Jama'?","Houston",["uh","cougars"],["Louisville","Georgetown","NC State"],"Hakeem Olajuwon and Clyde Drexler led them."],
+["bc","NCAA men",3,"Lorenzo Charles's dunk won NC State the 1983 title off whose air ball?","Dereck Whittenburg",["whittenburg"],["Thurl Bailey","Sidney Lowe","Jim Valvano"],"Coach Jim Valvano famously ran around the court looking for someone to hug."],
+["bc","NCAA men",1,"Who coached Duke from 1980 to 2022 and won five titles?","Mike Krzyzewski",["krzyzewski","coach k"],["Jon Scheyer","Roy Williams","Bob Knight"],"He retired with 1,202 wins."],
+["bc","NCAA men",2,"Which school was the last undefeated men's champion, in 1976?","Indiana",["hoosiers","iu"],["UCLA","Kentucky","UNLV"],"They went 32-0."],
+["bc","NCAA men",2,"Who coached that undefeated 1976 Indiana team?","Bob Knight",["bobby knight","knight"],["Gene Keady","Digger Phelps","Lou Henson"],"Knight won three titles at Indiana."],
+["bc","NCAA men",1,"Which school's teams are nicknamed 'the Zags'?","Gonzaga",[],["Georgetown","George Mason","Gardner-Webb"],"Gonzaga is in Spokane, Washington."],
+["bc","NCAA men",3,"Which 11 seed made a surprise run to the 2006 Final Four?","George Mason",["mason"],["VCU","Loyola Chicago","UCLA"],"VCU, Loyola Chicago and UCLA each did it later as 11 seeds."],
+["bc","NCAA men",1,"Loyola Chicago's 2018 Final Four run made which team chaplain famous?","Sister Jean",["sister jean dolores schmidt"],["Sister Mary","Father Jim","Sister Ann"],"She was 98 years old at the time."],
+["bc","NCAA men",2,"Which school became the first 15 seed to reach the Elite Eight, in 2022?","Saint Peter's",["st peters","saint peters"],["Oral Roberts","Florida Gulf Coast","Princeton"],"They beat Kentucky, Murray State and Purdue."],
+["bc","NCAA men",2,"Florida Gulf Coast's 2013 Sweet 16 run earned what nickname?","Dunk City",[],["Lob City","Slam U","Air Gulf"],"They were the first 15 seed to reach the Sweet 16."],
+["bc","NCAA men",2,"Which conference holds its tournament at Madison Square Garden?","Big East",[],["ACC","Big Ten","SEC"],"It has been at the Garden since 1983."],
+["bc","NCAA men",2,"Which school won the 1985 title as a No. 8 seed, the lowest seed ever to win?","Villanova",["nova"],["Georgetown","Kansas","NC State"],"They shot 78.6% in the final against Georgetown."],
+["bc","NCAA men",3,"Kansas's 1988 title team was nicknamed Danny and the what?","Miracles",["the miracles"],["Jayhawks","Dreamers","Rockets"],"Danny Manning led a team that lost 11 games."],
+["bc","NCAA men",3,"James Naismith, who invented basketball, coached which college?","Kansas",["ku","jayhawks"],["Springfield","Kentucky","Penn"],"He is the only coach in Kansas history with a losing record."],
+["bc","NCAA men",1,"What is Duke's student section called?","Cameron Crazies",["crazies"],["Krzyzewskiville","Blue Devil Army","The Den"],"They are named for Cameron Indoor Stadium."],
+["bc","NCAA men",3,"What is the tent city where Duke students camp out for tickets called?","Krzyzewskiville",["k ville","kville"],["Cameron Camp","Tent Town","Devil's Den"],"Some students camp for weeks before the North Carolina game."],
+["bc","NCAA men",2,"What is the tournament for top teams that miss the NCAA field, played since 1938?","NIT",["national invitation tournament"],["CBI","Maui Invitational","Big Dance"],"For years the NIT was bigger than the NCAA tournament."],
+["bc","NCAA women",2,"How many seconds is the shot clock in NCAA women's basketball?","30",["thirty","30 seconds"],["35","24","25"],"The men's game also uses 30 seconds."],
+["bc","NCAA men",3,"Since 2019, how far is the men's college 3-point line?","22 feet 1.75 inches",["22 feet 1 75 inches","6 75 meters","6 75","6.75 meters","22 feet","22 ft"],["20 feet 9 inches","23 feet 9 inches","19 feet 9 inches"],"It now matches the international distance."],
+["bc","NCAA women",1,"Which coach won eight national titles at Tennessee?","Pat Summitt",["summitt"],["Tara VanDerveer","Kim Mulkey","Dawn Staley"],"She retired with 1,098 wins."],
+["bc","NCAA women",1,"Who coached South Carolina women to titles in 2017, 2022 and 2024?","Dawn Staley",["staley"],["Kim Mulkey","Pat Summitt","Muffet McGraw"],"She also coached Team USA to Olympic gold in 2021."],
+["bc","NCAA women",2,"Which coach won women's titles at both Baylor and LSU?","Kim Mulkey",["mulkey"],["Dawn Staley","Tara VanDerveer","Geno Auriemma"],"She won three at Baylor and one at LSU in 2023."],
+["bc","NCAA women",3,"In January 2024, who passed Mike Krzyzewski for the most wins in college basketball?","Tara VanDerveer",["vanderveer"],["Geno Auriemma","Pat Summitt","Jim Boeheim"],"Geno Auriemma passed her in November 2024."],
+["bc","NCAA men",1,"Which college did Stephen Curry play for?","Davidson",[],["Wake Forest","Charlotte","Furman"],"He led Davidson to the 2008 Elite Eight."],
+["bc","NCAA men",3,"Butler reached back-to-back national title games in which years?","2010 and 2011",["2011 and 2010"],["2008 and 2009","2012 and 2013","2006 and 2007"],"Brad Stevens coached both teams.",["2010","2011"]],
+["bc","NCAA men",2,"Gordon Hayward's half-court shot nearly won Butler the 2010 title. Which team won?","Duke",["blue devils"],["UConn","Michigan State","West Virginia"],"The shot bounced off the rim and Duke won 61-59."],
+["bc","NCAA men",1,"Which tournament round comes right after the Sweet 16?","Elite Eight",["elite 8"],["Final Four","Round of 32","First Four"],"The four winners go to the Final Four."],
+["bc","NCAA men",3,"In 1950, which school won both the NCAA tournament and the NIT?","CCNY",["city college of new york","city college"],["NYU","St. John's","Fordham"],"No other school has done both in one season."],
+["bc","NCAA men",3,"John Wooden's famous teaching tool is the Pyramid of what?","Success",[],["Greatness","Champions","Defense"],"Competitive greatness sits at the top."],
+["h","Hockey",1,"How many players does each team have on the ice, including the goalie?","6",["six"],["5","7","11"],"That is five skaters and a goalie."],
+["h","NHL",1,"Which team has won the most Stanley Cups?","Montreal Canadiens",["canadiens","habs","montreal"],["Toronto Maple Leafs","Detroit Red Wings","Boston Bruins"],"Montreal has 24, the last in 1993."],
+["h","NHL",1,"Which player is nicknamed 'The Great One'?","Wayne Gretzky",["gretzky"],["Mario Lemieux","Gordie Howe","Bobby Orr"],"He has the most career points by a huge margin."],
+["h","NHL",2,"Who broke Wayne Gretzky's career goals record in April 2025?","Alex Ovechkin",["ovechkin","ovi","alexander ovechkin"],["Sidney Crosby","Jaromir Jagr","Connor McDavid"],"His 895th goal came against the Islanders."],
+["h","NHL",1,"What is the name for the NHL era from 1942 to 1967, when there were only six teams?","Original Six",["the original six"],["Golden Era","Classic Six","Founding Six"],"The league doubled to 12 teams in 1967."],
+["h","NHL",2,"Which trophy goes to the NHL's best goaltender?","Vezina Trophy",["vezina"],["Jennings Trophy","Calder Trophy","Selke Trophy"],"The Jennings goes to the goalies who allow the fewest goals."],
+["h","NHL",2,"Which trophy goes to the NHL's best defensive forward?","Selke Trophy",["selke","frank j selke"],["Norris Trophy","Lady Byng Trophy","Masterton Trophy"],"Patrice Bergeron won it a record six times."],
+["h","NHL",1,"Which trophy goes to the NHL's best defenseman?","Norris Trophy",["norris","james norris"],["Selke Trophy","Vezina Trophy","Hart Trophy"],"Bobby Orr won it eight straight years."],
+["h","NHL",3,"Which NHL trophy honors perseverance and dedication to hockey?","Masterton Trophy",["masterton","bill masterton"],["King Clancy Trophy","Lady Byng Trophy","Messier Leadership Award"],"It is voted on by hockey writers."],
+["h","NHL",2,"Which NHL trophy rewards sportsmanship and gentlemanly play?","Lady Byng Trophy",["lady byng","byng"],["Masterton Trophy","King Clancy Trophy","Selke Trophy"],"Lady Byng was the wife of a Governor General of Canada."],
+["h","NHL",1,"Which trophy goes to the NHL's rookie of the year?","Calder Trophy",["calder"],["Art Ross Trophy","Hart Trophy","Ross Trophy"],"The AHL's championship is also named for Calder."],
+["h","NHL",3,"Lord Stanley, who donated the Stanley Cup, held which job?","Governor General of Canada",["governor general"],["Prime Minister of Canada","Mayor of Montreal","King of England"],"He bought the cup in 1892 for about $50."],
+["h","AHL",3,"Which trophy goes to the champion of the AHL?","Calder Cup",["calder"],["Kelly Cup","Memorial Cup","Allan Cup"],"The Kelly Cup is the ECHL title."],
+["h","CHL",3,"Which trophy goes to the champion of Canadian major junior hockey?","Memorial Cup",["memorial"],["Calder Cup","J. Ross Robertson Cup","Allan Cup"],"It honors Canadian soldiers who died in World War I."],
+["h","Hockey",1,"When one team has more skaters because of a penalty, it is on a what?","Power play",["powerplay"],["Penalty kill","Breakaway","Odd-man rush"],"The team that is short is on the penalty kill."],
+["h","NHL",1,"How long is a minor penalty in the NHL?","2 minutes",["2","two","two minutes"],["3 minutes","4 minutes","5 minutes"],"A double minor is 4."],
+["h","NHL",2,"How long is a major penalty in the NHL?","5 minutes",["5","five","five minutes"],["4 minutes","7 minutes","10 minutes"],"Fighting is a major."],
+["h","NHL",1,"If an NHL regular-season game is still tied after overtime, what decides it?","Shootout",["a shootout","shoot out"],["Second overtime","Coin flip","Penalty shot"],"Playoff games keep going in full 20-minute overtimes."],
+["h","NHL",2,"Since 2015, how many skaters per side play in NHL regular-season overtime?","3",["three","3 on 3"],["4","5","2"],"Open ice makes it end before a shootout more often."],
+["h","NHL",2,"Bobby Orr's famous flying goal in 1970 won the Cup for which team?","Boston Bruins",["bruins","boston"],["St. Louis Blues","New York Rangers","Montreal Canadiens"],"It came in overtime against St. Louis."],
+["h","Hockey",2,"Paul Henderson's famous 1972 Summit Series goal for Canada came against which team?","Soviet Union",["ussr","soviets","the soviet union"],["Sweden","Czechoslovakia","USA"],"Many Canadians remember where they were when he scored."],
+["h","Olympics",2,"In which city did Sidney Crosby score the 'Golden Goal' for Olympic gold in 2010?","Vancouver",[],["Turin","Sochi","Salt Lake City"],"He beat the USA in overtime."],
+["h","NHL",2,"Fans of which team throw plastic rats on the ice?","Florida Panthers",["panthers","florida"],["Detroit Red Wings","Nashville Predators","Tampa Bay Lightning"],"It began in 1995 when Scott Mellanby killed a rat in the locker room, then scored twice."],
+["h","NHL",2,"Fans of which team throw catfish on the ice?","Nashville Predators",["predators","preds","nashville"],["Florida Panthers","Tampa Bay Lightning","Dallas Stars"],"It's a nod to the Red Wings' octopus tradition."],
+["h","NHL",2,"Which team beat Edmonton in both the 2024 and 2025 Stanley Cup Finals?","Florida Panthers",["panthers","florida"],["Tampa Bay Lightning","Vegas Golden Knights","Dallas Stars"],"The 2024 series went to seven games."],
+["h","Hockey",2,"What is the area in front of the net between the faceoff circles called?","Slot",["the slot"],["Crease","Trapezoid","Point"],"Most goals are scored from there."],
+["h","Hockey",3,"Defensemen in the offensive zone usually play at spots along the blue line called what?","The points",["point","points"],["The slots","The wings","The half-walls"],"A shot from there is called a point shot."],
+["h","NHL",2,"What color is the goal crease in the NHL?","Blue",["light blue"],["Red","White","Yellow"],"The goal line itself is red."],
+["h","Hockey",1,"In hockey slang, what is a 'biscuit'?","Puck",["the puck"],["Goalie","Net","Penalty box"],"Putting the biscuit in the basket means scoring."],
+["h","Hockey",1,"A shot that goes into the top of the net is called what?","Top shelf",["top cheese","top corner"],["Five-hole","Back door","Low blocker"],"Fans say it's where mama hides the cookies."],
+["h","Hockey",2,"When a shot goes 'bar down', what does the puck hit before going in?","Crossbar",["bar","the crossbar","the bar"],["Post","Goalie's mask","Boards"],"The ping is one of the best sounds in hockey."],
+["h","IIHF",3,"Which country won the 2025 IIHF World Championship, its first title since 1933?","USA",["united states","us","america","team usa"],["Canada","Sweden","Switzerland"],"Tage Thompson scored in overtime against Switzerland."],
+["h","Hockey",2,"What is the under-20 international tournament played around New Year's called?","World Juniors",["world junior championship","world junior","wjc","world juniors"],["Spengler Cup","Four Nations","Memorial Cup"],"It's a huge TV event in Canada."],
+["h","Hockey",3,"Which tournament in Davos, Switzerland, is played every year between Christmas and New Year's?","Spengler Cup",["spengler"],["Karjala Cup","Channel One Cup","Champions Hockey League"],"It started in 1923, making it one of the oldest in the world."],
+["h","PWHL",2,"Which women's pro hockey league started play in 2024?","PWHL",["professional womens hockey league"],["NWHL","CWHL","WNHL"],"Its championship trophy is the Walter Cup."],
+["h","PWHL",3,"Which team won the first two PWHL championships, in 2024 and 2025?","Minnesota",["minnesota frost","frost","pwhl minnesota"],["Toronto","Boston","Montreal"],"They beat Boston in the first final, then Ottawa in the second."],
+["h","NCAA hockey",3,"Which school has the most NCAA men's hockey titles?","Denver",["du","pioneers","university of denver"],["Michigan","North Dakota","Boston University"],"Denver won its 10th in 2024. Michigan has nine."],
+["h","NCAA hockey",3,"Which school won its first men's Frozen Four title in 2025?","Western Michigan",["wmu","western"],["Boston University","Denver","Penn State"],"They beat Boston University 6-2 in the final."],
+["h","NHL",2,"Which goalie has the most wins in NHL history?","Martin Brodeur",["brodeur","marty brodeur"],["Patrick Roy","Marc-Andre Fleury","Henrik Lundqvist"],"He won 691 games, mostly with New Jersey."],
+["h","NHL",3,"Who was the first goalie to wear a mask regularly, starting in 1959?","Jacques Plante",["plante"],["Terry Sawchuk","Glenn Hall","Gump Worsley"],"He put it on after taking a shot to the face."],
+["h","NHL",1,"Which NHL team started play in Seattle in 2021?","Seattle Kraken",["kraken"],["Seattle Metropolitans","Seattle Sockeyes","Seattle Thunderbirds"],"The Metropolitans were the first US team to win the Stanley Cup, in 1917."],
+["h","NHL",2,"The NHL team that moved to Salt Lake City in 2024 is now called the Utah what?","Mammoth",["utah mammoth"],["Yeti","Outlaws","Blizzard"],"It played its first season as the Utah Hockey Club."],
+["s","World Cup",1,"Which country has won the most men's World Cups?","Brazil",[],["Germany","Italy","Argentina"],"Brazil has five: 1958, 1962, 1970, 1994 and 2002."],
+["s","World Cup",1,"Who won the 2022 men's World Cup?","Argentina",[],["France","Croatia","Brazil"],"They beat France on penalties after a 3-3 draw."],
+["s","World Cup",1,"How many teams play in the 2026 men's World Cup?","48",["forty eight"],["32","40","64"],"It is the first World Cup with three host countries."],
+["s","World Cup",2,"Who has scored the most men's World Cup goals?","Miroslav Klose",["klose"],["Ronaldo Nazario","Gerd Muller","Lionel Messi"],"Klose scored 16 for Germany."],
+["s","Premier League",1,"What award goes to the Premier League's top scorer?","Golden Boot",[],["Golden Ball","Golden Glove","Ballon d'Or"],"The Golden Glove goes to the goalkeeper with the most clean sheets."],
+["s","Premier League",2,"Who set the Premier League record of 36 goals in a season, in 2022-23?","Erling Haaland",["haaland"],["Mohamed Salah","Alan Shearer","Andy Cole"],"He did it in his first season in England."],
+["s","Champions League",1,"Which club has won the most European Cups and Champions League titles?","Real Madrid",["madrid"],["AC Milan","Bayern Munich","Liverpool"],"Real Madrid has 15."],
+["s","Champions League",3,"Barcelona's 6-1 comeback over PSG in 2017 is known as what?","La Remontada",["remontada"],["La Decima","El Milagro","Tiki-taka"],"Barcelona scored three goals after the 88th minute."],
+["s","Champions League",3,"For Real Madrid, 'La Decima' means its tenth what?","European Cup",["champions league","tenth european cup","10th european cup","10th champions league","champions league title","european title"],["La Liga title","Copa del Rey","Straight win"],"It came in 2014 after a 12-year wait."],
+["s","Champions League",2,"Which team came back from 3-0 down to win the 2005 Champions League final in Istanbul?","Liverpool",[],["AC Milan","Manchester United","Chelsea"],"They scored three goals in six minutes, then won on penalties."],
+["s","Soccer",1,"Short-passing 'tiki-taka' is most linked with which club?","Barcelona",["barca","fc barcelona"],["Real Madrid","Bayern Munich","Juventus"],"Spain used it to win Euro 2008, the 2010 World Cup and Euro 2012."],
+["s","Soccer",2,"'Total Football' was pioneered in the 1970s by which Dutch club?","Ajax",["afc ajax"],["PSV","Feyenoord","Barcelona"],"Rinus Michels and Johan Cruyff led it."],
+["s","Soccer",3,"The Italian defensive system 'catenaccio' means what in English?","Door bolt",["bolt","the bolt","doorbolt"],["Iron wall","Locked gate","Shield"],"Inter used it to win two European Cups in the 1960s."],
+["s","Premier League",2,"Which two clubs play in the North West Derby?","Liverpool and Manchester United",["man united and liverpool","manchester united and liverpool"],["Liverpool and Everton","Man City and Man United","Leeds and Man United"],"The two most successful clubs in English history.",["liverpool","united"]],
+["s","Premier League",1,"Arsenal against Tottenham is called the what?","North London Derby",["north london"],["West London Derby","London Classic","Capital Clash"],"Arsenal moved to north London in 1913, which started the feud."],
+["s","Premier League",1,"Liverpool against Everton is called the what?","Merseyside Derby",["merseyside"],["North West Derby","Anfield Derby","Liverpool Clasico"],"It has produced more red cards than any other Premier League match."],
+["s","Serie A",3,"Roma against Lazio is called the Derby della what?","Capitale",["derby della capitale","rome derby"],["Madonnina","Mole","Lanterna"],"The Derby della Mole is Juventus vs Torino."],
+["s","Serie A",3,"Inter against Juventus is nicknamed what?","Derby d'Italia",["derby ditalia","derby of italy"],["Derby della Capitale","Derby della Mole","Superclasico"],"It's not a local derby. The name comes from the two clubs' rivalry for titles."],
+["s","Bundesliga",3,"Borussia Dortmund against Schalke is called what?","Revierderby",["revier derby","ruhr derby"],["Der Klassiker","Nordderby","Rheinderby"],"The two clubs are about 20 miles apart in the Ruhr region."],
+["s","Bundesliga",2,"Bayern Munich against Borussia Dortmund is called what?","Der Klassiker",["klassiker","german classico"],["Revierderby","Nordderby","Bundesliga Final"],"The name copies El Clasico."],
+["s","Bundesliga",2,"Dortmund's huge standing terrace is nicknamed the Yellow what?","Wall",["yellow wall","gelbe wand","die gelbe wand"],["Sea","Army","Fortress"],"It holds about 25,000 standing fans."],
+["s","Premier League",2,"Which club's famous end stand is called The Kop?","Liverpool",[],["Everton","Leeds United","Celtic"],"It's named after a hill from the Boer War."],
+["s","Scotland",3,"Besides Liverpool, which Scottish club uses 'You'll Never Walk Alone' as its anthem?","Celtic",[],["Rangers","Aberdeen","Hearts"],"Fans of Dortmund sing it too."],
+["s","Soccer",2,"Who won the 2025 men's Ballon d'Or?","Ousmane Dembele",["dembele"],["Lamine Yamal","Vitinha","Mohamed Salah"],"He led PSG to its first Champions League title."],
+["s","Soccer",1,"Who has won the most Ballon d'Or awards?","Lionel Messi",["messi"],["Cristiano Ronaldo","Michel Platini","Johan Cruyff"],"Messi has eight."],
+["s","Euros",1,"Which country won Euro 2024?","Spain",[],["England","France","Germany"],"Spain beat England 2-1 in the final."],
+["s","Euros",2,"Which country shocked everyone by winning Euro 2004?","Greece",[],["Portugal","Czech Republic","Denmark"],"They beat host Portugal in the opening game and again in the final."],
+["s","Premier League",1,"Which club won the 2015-16 Premier League at 5000-1 odds?","Leicester City",["leicester"],["Southampton","West Ham","Tottenham"],"Jamie Vardy scored in 11 straight games that season."],
+["s","UEFA",2,"Which tiebreaker rule did UEFA scrap in 2021?","Away goals rule",["away goals","away goal rule"],["Golden goal","Silver goal","Fair play rule"],"Ties now go to extra time and penalties."],
+["s","Soccer",1,"In soccer, what is a 'brace'?","Two goals by one player",["two goals","2 goals","scoring twice"],["Two assists","A 2-0 win","Two yellow cards"],"Three is a hat trick."],
+["s","Soccer",1,"A team that puts nearly everyone behind the ball to protect a lead is said to be doing what?","Parking the bus",["park the bus","parked the bus"],["Tiki-taka","Gegenpressing","Route one"],"Jose Mourinho popularized the phrase in 2004."],
+["s","Soccer",2,"Kicking long balls straight up the field to the forwards is called what?","Route one",["route 1"],["Tiki-taka","Long hoof","Direct line"],"It comes from a 1950s British TV quiz show."],
+["s","Soccer",2,"A center forward who drops deep into midfield instead of staying up top is called a what?","False nine",["false 9"],["Libero","Regista","Trequartista"],"Messi played it under Pep Guardiola."],
+["s","Soccer",3,"In Italian, a deep-lying playmaker is called a what?","Regista",[],["Trequartista","Libero","Mezzala"],"Andrea Pirlo is the classic example."],
+["s","Soccer",3,"Thomas Muller described his own role with which German word, meaning 'space interpreter'?","Raumdeuter",[],["Gegenpressing","Spielmacher","Torjager"],"He invented the word himself."],
+["s","MLS",2,"Which club has won the most MLS Cups?","LA Galaxy",["galaxy","los angeles galaxy"],["D.C. United","Seattle Sounders","Columbus Crew"],"Their sixth came in 2024."],
+["s","World Cup",2,"Who scored the winning penalty for the USA in the 1999 Women's World Cup final?","Brandi Chastain",["chastain"],["Mia Hamm","Julie Foudy","Briana Scurry"],"Briana Scurry made the key save in the shootout."],
+["s","World Cup",1,"Which country has won the most Women's World Cups?","USA",["united states","us","usa women","team usa"],["Germany","Norway","Japan"],"The US has four titles."],
+["s","World Cup",2,"Who won the 2023 Women's World Cup?","Spain",[],["England","Sweden","Australia"],"Spain beat England 1-0 in Sydney."],
+["s","NCAA soccer",2,"Which school has the most NCAA women's soccer titles?","North Carolina",["unc","tar heels","carolina"],["Stanford","Florida State","Notre Dame"],"UNC won its 22nd in 2024."],
+["s","NCAA soccer",3,"Who coached UNC women's soccer to 21 national titles?","Anson Dorrance",["dorrance"],["Tony DiCicco","Jill Ellis","Pia Sundhage"],"He also coached the USA to the first Women's World Cup in 1991."],
+["s","Soccer",2,"You can't be offside directly from a corner kick, a goal kick or a what?","Throw-in",["throw in","throw"],["Free kick","Indirect free kick","Drop ball"],"Teams sometimes plan set pieces around that."],
+["s","Copa America",3,"Which country has won the most Copa America titles?","Argentina",[],["Uruguay","Brazil","Chile"],"Its 16th title came in 2024, one ahead of Uruguay."],
+["s","World Cup",3,"In which year was the 'Maracanazo', when Uruguay stunned Brazil at the Maracana?","1950",["1950 world cup"],["1958","1970","2014"],"About 200,000 fans watched Uruguay win 2-1."],
+["s","World Cup",3,"Germany's 7-1 win over Brazil at the 2014 World Cup is called what?","Mineirazo",["mineiraco"],["Maracanazo","Remontada","Blitzkrieg"],"It was played at the Mineirao stadium in Belo Horizonte."]
+].map((r,i)=>({id:1000+i,cat:r[0],lg:r[1],lv:r[2],q:r[3],a:r[4],alt:r[5],bad:r[6],f:r[7],kw:r[8]}));
+
+const $=id=>document.getElementById(id);
+B.push(...B2);
+const LV=['Rookie','Pro','Hall of Fame'],BASE=[100,200,300],TIME=30;
+const CAT=[['fp','Pro football'],['fc','College football'],['bp','Pro basketball'],['bc','College basketball'],['h','Hockey'],['s','Soccer']];
+const ICON={fp:'fp',fc:'fp',bp:'bp',bc:'bp',h:'h',s:'s'};
+const MODE={daily:{name:'Daily',key:'blitz:v1'},easy:{name:'Practice · Easy',key:'blitz:v1:easy'},hard:{name:'Practice · Hard',key:'blitz:v1:hard'}};
+const load=m=>{try{return JSON.parse(localStorage.getItem(MODE[m].key)||'{}')}catch(e){return{}}};
+const store=(m,o)=>{try{localStorage.setItem(MODE[m].key,JSON.stringify(o))}catch(e){}};
+const d=new Date(),dkey=x=>x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate(),dk=dkey(d);
+const day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,14))/864e5)+1;
+$('date').innerHTML='<span class=dd>'+d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+' · </span><b>No. '+day+'</b>';
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const seen=new Set();
+function pick(r,f){const all=B.filter(f),fresh=all.filter(x=>!seen.has(x.id));return shuf(fresh.length?fresh:all,r)[0]}
+function build(r,mode){
+  let lv;
+  if(mode=='daily')lv=shuf([1,1,2,2,2,3],r);
+  else if(mode=='easy')lv=CAT.map(()=>1);
+  else lv=shuf([2,2,2,3,3,3],r);
+  const set=[];
+  CAT.forEach(([c],i)=>{const q=pick(r,x=>x.cat==c&&x.lv==lv[i]&&!set.includes(x));set.push(q)});
+  const otLv=mode=='easy'?1:3;
+  set.push(pick(r,x=>x.lv==otLv&&!set.includes(x)));
+  if(mode!='daily')set.forEach(x=>seen.add(x.id));
+  const ot=set.pop();return shuf(set,r).concat([ot]);
+}
+const norm=s=>' '+s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ')+' ';
+const strip=s=>norm(s).replace(/ (the|a|an|trophy|award) /g,' ').replace(/ (the|a|an|trophy|award) /g,' ').replace(/ /g,'');
+function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return m[b.length]}
+function right(q,u){
+  const g=strip(u);if(!g)return false;
+  if(q.kw&&q.kw.every(k=>norm(u).includes(' '+k)))return true;
+  return [q.a,...q.alt].some(c=>{const n=strip(c);return n==g||(n.length>=5&&n[0]==g[0]&&n.replace(/\D/g,'')==g.replace(/\D/g,'')&&lev(g,n)<=Math.floor(n.length*.2))});
+}
+const multOf=s=>[1,1,1.25,1.5,2][Math.min(s,4)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString();
+let G=null,timer,t0,left,cur,pending;
+function view(v){$('start').classList.toggle('hide',v!='start');$('game').classList.toggle('hide',v=='start');
+  ['vQ','vR','vW','vEnd'].forEach(x=>$(x).classList.toggle('hide',x!=v));window.scrollTo({top:0})}
+function count(el,to){const from=+el.dataset.v||0;el.dataset.v=to;const t=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?0:600;
+  const f=n=>{const p=dur?Math.min(1,(n-t)/dur):1,e=1-(1-p)**3;el.textContent=fmt(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function hud(){count($('sc'),G.score);$('qn').textContent=(G.i==6?'OT':(G.i+1)+' of 6');$('mu').textContent='×'+multOf(G.streak+1)}
+function pop(n){const e=document.createElement('div');e.className='float';e.textContent=(n>0?'+':'')+fmt(n);e.style.color=n<0?'#ff4a55':'#fff';$('board').appendChild(e);setTimeout(()=>e.remove(),1300)}
+function start(mode){
+  const s=load(mode);
+  if(mode=='daily'&&s.last&&s.last.day==dk){G={mode};end(s.last);return}
+  G={mode,set:build(mode=='daily'?rng(day*7919):Math.random,mode),i:0,score:0,streak:0,log:[],wager:0};
+  $('sc').dataset.v=0;ask();
+}
+function ask(){
+  cur=G.set[G.i];view('vQ');hud();
+  $('qI').setAttribute('href','#i-'+(G.i==6?'ot':ICON[cur.cat]));
+  $('qLg').textContent=(G.i==6?'Overtime · ':'')+cur.lg;$('qLv').textContent=LV[cur.lv-1]+' · '+BASE[cur.lv-1];
+  $('qTx').textContent=cur.q;$('iA').value='';$('mask').classList.add('hide');
+  G.letter=false;G.opt=false;pending=false;$('bL').disabled=false;$('bO').classList.toggle('hide',G.mode=='hard');
+  if(G.mode=='easy'){$('typed').classList.add('hide');showOpts()}else{$('typed').classList.remove('hide');$('opts').classList.add('hide');setTimeout(()=>$('iA').focus(),50)}
+  left=TIME;t0=performance.now();clearInterval(timer);timer=setInterval(tick,100);tick();
+}
+function tick(){left=Math.max(0,TIME-(performance.now()-t0)/1000);$('bar').style.width=(left/TIME*100)+'%';$('tm').textContent=Math.ceil(left);
+  $('tm').style.color=left<8?'#ff4a55':'';if(left<=0)answer(null)}
+function showOpts(){G.opt=true;$('typed').classList.add('hide');const o=$('opts');o.classList.remove('hide');
+  o.innerHTML=shuf([cur.a,...cur.bad],Math.random).map((x,i)=>`<button class="opt" type="button"><i>${'ABCD'[i]}</i><span>${esc(x)}</span></button>`).join('');
+  [...o.children].forEach(b=>b.onclick=()=>answer(b.lastChild.textContent));}
+function maskOf(a){return a.split(' ').map(w=>w.replace(/[A-Za-z0-9]/g,(c,i)=>i==0?c.toUpperCase():'_')).join('   ')}
+function answer(txt){
+  if(pending)return;pending=true;clearInterval(timer);
+  const ok=txt!=null&&right(cur,txt),base=BASE[cur.lv-1];
+  const h=G.mode=='easy'?1:G.opt?.5:G.letter?.75:1;
+  let pts=0,spd=0,m=1,w=0;
+  if(ok){G.streak++;m=multOf(G.streak);spd=Math.round(base*.5*left/TIME*h);pts=Math.round((base*h+spd)*m)}else G.streak=0;
+  if(G.i==6&&G.wager)w=ok?G.wager:-G.wager;
+  const tot=pts+w;G.score=Math.max(0,G.score+tot);
+  G.log.push([cur.lg,cur.a,ok,G.mode!='easy'&&(G.opt||G.letter)?(G.opt?'options':'letter hint'):'',tot]);
+  hud();if(tot)pop(tot);
+  $('rBox').className='res '+(ok?'ok':'no');
+  $('rH').textContent=ok?['Nice','Clutch','Big-time answer','Money','Sports IQ'][Math.floor(Math.random()*5)]:(txt==null?"Time's up":'Not quite');
+  $('rA').innerHTML=(ok?'':'The answer was ')+'<b>'+esc(cur.a)+'</b>'+(ok&&strip(txt)!=strip(cur.a)?' · you said “'+esc(txt)+'”':'');
+  const rows=ok?[[LV[cur.lv-1]+' question',base],h<1?[G.opt?'Options used':'Letter hint used','×'+h]:null,['Speed bonus','+'+spd],m>1?['Streak','×'+m]:null,w?['Overtime wager','+'+fmt(w)]:null,['Points','+'+fmt(tot)]]
+    :[['Streak','Reset'],w?['Overtime wager',fmt(w)]:null,['Points',w?fmt(w):'0']];
+  $('rM').innerHTML=rows.filter(Boolean).map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('');
+  $('rF').innerHTML='<b>Did you know?</b> '+esc(cur.f);
+  $('bNext').textContent=G.i==5?'On to Overtime':G.i==6?'See final score':'Next question';
+  view('vR');$('bNext').focus();
+}
+function next(){G.i++;if(G.i==6)wager();else if(G.i>6)finish();else ask()}
+function wager(){view('vW');$('qn').textContent='OT';const r=$('wR');r.max=G.score;r.step=G.score>200?10:1;r.value=Math.round(G.score/2/(+r.step))*(+r.step);G.wager=+r.value;$('wV').textContent=fmt(G.wager)}
+const RANKS=[['Walk-on',0],['Starter',400],['All-Star',900],['MVP',1500],['Hall of Famer',2200],['Ball Knower',3000]];
+function rank(s,mode){const k=mode=='easy'?.4:mode=='hard'?1.3:1;let n=RANKS[0][0];RANKS.forEach(([r,t])=>{if(s>=t*k)n=r});return n}
+function finish(){
+  const r={day:dk,n:day,mode:G.mode,score:G.score,grid:G.log.slice(0,6).map(l=>l[2]?(l[3]?'🟦':'🟥'):'⬛').join('')+' '+(G.log[6][2]?'✅':'❌'),rows:G.log};
+  const s=load(G.mode);s.played=(s.played||0)+1;s.best=Math.max(s.best||0,G.score);
+  if(G.mode=='daily'){const y=new Date(d);y.setDate(y.getDate()-1);s.days=s.prevDay==dkey(y)?(s.days||0)+1:(s.prevDay==dk?s.days:1);s.prevDay=dk;s.last=r}
+  store(G.mode,s);end(r);
+}
+function end(r){
+  const mode=r.mode||'daily',s=load(mode),daily=mode=='daily';G.mode=mode;
+  view('vEnd');$('eLbl').textContent=daily?'Final · Daily No. '+r.n:'Final · '+MODE[mode].name;
+  $('eS').dataset.v=0;count($('eS'),r.score);
+  $('eRk').textContent=rank(r.score,mode);$('eG').textContent=r.grid;
+  $('eSt').innerHTML=(daily?[['Played',s.played||0],['Day streak',s.days||0],['Best',fmt(s.best||0)]]:[['Rounds',s.played||0],['This round',fmt(r.score)],['Best',fmt(s.best||0)]]).map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('');
+  $('eT').innerHTML=(r.rows||[]).map((x,i)=>`<tr><td>${i==6?'OT':i+1}</td><td>${esc(x[1])}<small>${esc(x[0])}${x[3]?' · '+(x[3]===true?'options':x[3]):''}</small></td><td style="color:${x[2]?'var(--bluet)':'var(--mut)'}">${x[4]>0?'+':''}${fmt(x[4])}</td></tr>`).join('');
+  $('bOther').textContent=daily?'Practice round':'Play again';
+  $('bOther').onclick=()=>start(daily?'easy':mode);
+  $('cpd').textContent='';G.share=`Knowgame ${daily?'No. '+r.n:MODE[mode].name}\n${fmt(r.score)} pts · ${rank(r.score,mode)}\n${r.grid}\nknowgame.io`;
+  hud0(r.score);
+}
+function hud0(sc){$('sc').dataset.v=sc;$('sc').textContent=fmt(sc);$('qn').textContent='Final';$('mu').textContent='—';$('tm').textContent='0';$('bar').style.width='0'}
+function home(){clearInterval(timer);view('start');const s=load('daily');
+  if(s.last&&s.last.day==dk){$('sD').textContent='Today: '+fmt(s.last.score)+' pts · '+rank(s.last.score,'daily')+'. Tap to see your result.';$('pD').textContent='See result'}}
+$('rungs').innerHTML=RANKS.map(([r,t],i)=>`<div class="rung${i==5?' top':''}" style="height:${30+i*14}%"><b>${r}</b><span>${i?fmt(t)+'+ pts':'Under 400'}</span></div>`).join('');
+$('pD').onclick=()=>start('daily');$('pE').onclick=()=>start('easy');$('pH').onclick=()=>start('hard');
+$('home').onclick=e=>{e.preventDefault();home()};
+$('fA').addEventListener('submit',e=>{e.preventDefault();const v=$('iA').value.trim();if(v)answer(v)});
+$('bPass').onclick=()=>answer(null);
+$('bO').onclick=showOpts;
+$('bL').onclick=()=>{G.letter=true;$('bL').disabled=true;const m=$('mask');m.textContent=maskOf(cur.a);m.classList.remove('hide');$('iA').focus()};
+$('bNext').onclick=next;
+$('wR').oninput=()=>{G.wager=+$('wR').value;$('wV').textContent=fmt(G.wager)};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const r=$('wR');r.value=Math.round(G.score*+b.dataset.w);r.oninput()});
+$('bW').onclick=()=>{G.wager=+$('wR').value;ask()};
+$('bShare').onclick=async()=>{try{await navigator.clipboard.writeText(G.share);$('cpd').textContent='Copied'}catch(e){$('cpd').textContent=G.share}};
+home();
+}
+</script>
+</body>
+</html>
