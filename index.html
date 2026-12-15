@@ -235,7 +235,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--mut);fon
    <p class="mask hide" id="mask"></p>
    <div id="typed">
     <form id="fA" autocomplete="off"><input type="text" id="iA" placeholder="Type your answer" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button class="btn">Lock it in</button></form>
-    <div class="lifes"><button class="btn q" id="bL" type="button">Letter hint · 75%</button><button class="btn q" id="bO" type="button">Show options · 75%</button><button class="btn q" id="bPass" type="button">Pass</button></div>
+    <div class="lifes"><button class="btn q" id="bL" type="button">Letter hint · 75%</button><button class="btn q" id="bO" type="button">Show options · 50%</button><button class="btn q" id="bPass" type="button">Pass</button></div>
    </div>
    <div class="opts hide" id="opts"></div>
   </div>
@@ -652,7 +652,7 @@ function view(v){$('start').classList.toggle('hide',v!='start');$('game').classL
   ['vQ','vR','vW','vEnd'].forEach(x=>$(x).classList.toggle('hide',x!=v));window.scrollTo({top:0})}
 function count(el,to){const from=+el.dataset.v||0;el.dataset.v=to;const t=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?0:600;
   const f=n=>{const p=dur?Math.min(1,(n-t)/dur):1,e=1-(1-p)**3;el.textContent=fmt(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-function hud(){count($('sc'),G.score);$('qn').textContent=(G.i==6?'OT':(G.i+1)+' of 6');$('mu').textContent='×'+multOf(G.streak+1)}
+function hud(){count($('sc'),G.score);$('qn').textContent=(G.i+1)+' of 7';$('mu').textContent='×'+multOf(G.streak+1)}
 function pop(n){const e=document.createElement('div');e.className='float';e.textContent=(n>0?'+':'')+fmt(n);e.style.color=n<0?'#ff4a55':'#fff';$('board').appendChild(e);setTimeout(()=>e.remove(),1300)}
 function start(mode){
   const s=load(mode);
@@ -678,7 +678,7 @@ function maskOf(a){return a.split(' ').map(w=>w.replace(/[A-Za-z0-9]/g,(c,i)=>i=
 function answer(txt){
   if(pending)return;pending=true;clearInterval(timer);
   const ok=txt!=null&&right(cur,txt),base=BASE[cur.lv-1];
-  const h=G.mode=='easy'?1:G.opt?.75:G.letter?.75:1;
+  const h=G.mode=='easy'?1:G.opt?.5:G.letter?.75:1;
   let pts=0,spd=0,m=1,w=0;
   if(ok){G.streak++;m=multOf(G.streak);spd=Math.round(base*.5*left/TIME*h);pts=Math.round((base*h+spd)*m)}else G.streak=0;
   if(G.i==6&&G.wager)w=ok?G.wager:-G.wager;
@@ -696,7 +696,7 @@ function answer(txt){
   view('vR');$('bNext').focus();
 }
 function next(){G.i++;if(G.i==6)wager();else if(G.i>6)finish();else ask()}
-function wager(){view('vW');$('qn').textContent='OT';const r=$('wR');r.max=G.score;r.step=G.score>200?10:1;r.value=Math.round(G.score/2/(+r.step))*(+r.step);G.wager=+r.value;$('wV').textContent=fmt(G.wager)}
+function wager(){view('vW');$('qn').textContent='7 of 7';const r=$('wR');r.max=G.score;r.step=G.score>200?10:1;r.value=Math.round(G.score/2/(+r.step))*(+r.step);G.wager=+r.value;$('wV').textContent=fmt(G.wager)}
 const gridOf=rows=>rows.slice(0,6).map(l=>l[2]?(l[3]?'💡':'✅'):'❌').join('')+' · OT '+(rows[6]&&rows[6][2]?'✅':'❌');
 const RANKS=[['Walk-on',0],['Starter',400],['All-Star',900],['MVP',1500],['Hall of Famer',2200],['Ball Knower',3000]];
 function rank(s,mode){const k=mode=='easy'?.4:mode=='hard'?1.3:1;let n=RANKS[0][0];RANKS.forEach(([r,t])=>{if(s>=t*k)n=r});return n}
