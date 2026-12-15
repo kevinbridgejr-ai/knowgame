@@ -632,20 +632,27 @@ const seen=new Set();
 // Daily Overtime: tougher Pro questions, borderline Hall of Fame
 const HARDPRO=new Set([2,6,10,1003,1017,1025,1033,1036,16,22,25,1041,1046,1069,1072,1075,28,31,32,35,1084,1096,1104,1111,40,42,1119,1125,1130,1131,1133,1139,50,55,58,1157,1160,1171,1178,1183,63,69,74,76,1212,1221,1224,1234]);
 function pick(r,f){const all=B.filter(f),fresh=all.filter(x=>!seen.has(x.id));return shuf(fresh.length?fresh:all,r)[0]}
+// From day 3 on, each daily pool is walked in a fixed shuffled order, so questions don't repeat until a pool runs out
+function hashStr(t){let h=2166136261;for(const ch of t)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0}
+function dpick(key,f,n){const p=shuf(B.filter(f).sort((a,b)=>a.id-b.id),rng(hashStr(key)));return p[n%p.length]}
+const lvFor=d=>shuf([1,1,1,2,2,3],rng(d*7919));
+function uses(c,l){let n=0;for(let d=3;d<day;d++)if(lvFor(d)[CAT.findIndex(x=>x[0]==c)]==l)n++;return n}
 function build(r,mode){
   let lv;
   if(mode=='daily')lv=shuf([1,1,1,2,2,3],r);
   else if(mode=='easy')lv=CAT.map(()=>1);
   else lv=shuf([2,2,2,3,3,3],r);
   const set=[];
-  CAT.forEach(([c],i)=>{const q=pick(r,x=>x.cat==c&&x.lv==lv[i]&&!set.includes(x));set.push(q)});
+  const sched=mode=='daily'&&day>=3;
+  CAT.forEach(([c],i)=>{const q=sched?dpick(c+lv[i],x=>x.cat==c&&x.lv==lv[i]&&!HARDPRO.has(x.id),uses(c,lv[i])):pick(r,x=>x.cat==c&&x.lv==lv[i]&&!set.includes(x));set.push(q)});
   const otLv=mode=='easy'?1:3;
-  set.push(pick(r,mode=='daily'?x=>HARDPRO.has(x.id)&&!set.includes(x):x=>x.lv==otLv&&!set.includes(x)));
+  if(sched)set.push(dpick('ot',x=>HARDPRO.has(x.id),day-3));else set.push(pick(r,mode=='daily'?x=>HARDPRO.has(x.id)&&!set.includes(x):x=>x.lv==otLv&&!set.includes(x)));
   if(mode!='daily')set.forEach(x=>seen.add(x.id));
   const ot=set.pop();return shuf(set,r).concat([ot]);
 }
 const norm=s=>' '+s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ')+' ';
-const strip=s=>norm(s).replace(/ (the|a|an|trophy|award) /g,' ').replace(/ (the|a|an|trophy|award) /g,' ').replace(/ /g,'');
+const NUMW={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20},STOPW=/^(the|a|an|trophy|award|violation|penalty|rule|call)$/;
+const strip=s=>norm(s).trim().split(' ').map(w=>w in NUMW?String(NUMW[w]):w).filter(w=>w&&!STOPW.test(w)).map(w=>w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w).join('');
 function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return m[b.length]}
 function right(q,u){
   const g=strip(u);if(!g)return false;
