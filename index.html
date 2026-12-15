@@ -10,6 +10,14 @@
 <meta property="og:description" content="Seven questions a day. Easy wins and deep cuts from football, basketball, hockey and soccer. How much ball do you know?">
 <meta property="og:url" content="https://knowgame.io/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://knowgame.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Knowgame: how much ball do you know?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Knowgame: daily sports IQ">
+<meta name="twitter:description" content="Seven questions a day. How much ball do you know?">
+<meta name="twitter:image" content="https://knowgame.io/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://knowgame.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -267,7 +275,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--mut);fon
    <div class="rank" id="eRk"></div>
    <p class="grid" id="eG"></p>
    <p class="key">✅ Right &nbsp; 💡 Used a hint &nbsp; ❌ Missed &nbsp; · &nbsp; OT = Overtime</p>
-   <div class="row"><button class="btn" id="bShare">Copy result</button><button class="btn q" id="bOther"></button><span class="note" id="cpd"></span></div>
+   <div class="row"><button class="btn" id="bImg">Share image</button><button class="btn q" id="bShare">Copy result</button><button class="btn q" id="bOther"></button><span class="note" id="cpd"></span></div>
    <div class="stats" id="eSt"></div>
    <div class="lb hide" id="lb" aria-live="polite">
     <p class="kick">Today's players</p>
@@ -657,6 +665,7 @@ function pop(n){const e=document.createElement('div');e.className='float';e.text
 function start(mode){
   const s=load(mode);
   if(mode=='daily'&&s.last&&s.last.day==dk){G={mode};end(s.last);return}
+  track('start_'+mode);
   G={mode,set:build(mode=='daily'?rng(day*7919):Math.random,mode),i:0,score:0,streak:0,log:[],wager:0};
   $('sc').dataset.v=0;ask();
 }
@@ -704,7 +713,7 @@ function finish(){
   const r={day:dk,n:day,mode:G.mode,score:G.score,grid:gridOf(G.log),rows:G.log};
   const s=load(G.mode);s.played=(s.played||0)+1;s.best=Math.max(s.best||0,G.score);
   if(G.mode=='daily'){const y=new Date(d);y.setDate(y.getDate()-1);s.days=s.prevDay==dkey(y)?(s.days||0)+1:(s.prevDay==dk?s.days:1);s.prevDay=dk;s.last=r}
-  store(G.mode,s);end(r);
+  store(G.mode,s);track('finish_'+G.mode,null,r);end(r);
 }
 function end(r){
   const mode=r.mode||'daily',s=load(mode),daily=mode=='daily';G.mode=mode;
@@ -717,6 +726,7 @@ function end(r){
   $('bOther').onclick=()=>start(daily?'easy':mode);
   $('cpd').textContent='';G.share=`Knowgame ${daily?'No. '+r.n:MODE[mode].name}\n${fmt(r.score)} pts · ${rank(r.score,mode)}\n${r.grid}\nknowgame.io`;
   hud0(r.score);
+  prepCard(r);
   if(daily)board(r);else $('lb').classList.add('hide');
 }
 function hud0(sc){$('sc').dataset.v=sc;$('sc').textContent=fmt(sc);$('qn').textContent='Final';$('mu').textContent='—';$('tm').textContent='0';$('bar').style.width='0'}
@@ -733,7 +743,7 @@ $('bNext').onclick=next;
 $('wR').oninput=()=>{G.wager=+$('wR').value;$('wV').textContent=fmt(G.wager)};
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const r=$('wR');r.value=Math.round(G.score*+b.dataset.w);r.oninput()});
 $('bW').onclick=()=>{G.wager=+$('wR').value;ask()};
-$('bShare').onclick=async()=>{try{await navigator.clipboard.writeText(G.share);$('cpd').textContent='Copied'}catch(e){$('cpd').textContent=G.share}};
+$('bShare').onclick=async()=>{track('share_text');try{await navigator.clipboard.writeText(G.share);$('cpd').textContent='Copied'}catch(e){$('cpd').textContent=G.share}};
 const SB='https://dqlqrewsvgueoyuethqa.supabase.co/rest/v1/rpc/',SK='sb_publishable_qYJbrVXVlOJPMiNZeOfPVQ_mPSGabFs';
 const NICK=/^[A-Za-z0-9 _.\-]{2,16}$/,BADW=/(fuck|shit|cunt|nigg|fag|bitch|whore|nazi|hitler|porn|pussy)/i;
 async function rpc(fn,body){const r=await fetch(SB+fn,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -754,6 +764,7 @@ function drawBoard(b){
   $('lbF').classList.toggle('hide',!!me.nickname);
   $('lbT').innerHTML=b.top.length?b.top.map((x,i)=>`<li class="${x.me?'me':''}"><i>${i+1}</i><span>${esc(x.nickname)}</span><b>${fmt(x.score)}</b></li>`).join(''):'';
   if(!b.top.length)$('lbE').textContent='No names on the board yet. Add yours.';else $('lbE').textContent='';
+  LB.pct=pct;prepCard(LB);
   G.share=G.share.replace(/\n(Beat|First)[^\n]*/,'').replace(/\nknowgame\.io$/,(pct==null?'\nFirst to play today':'\nBeat '+pct+'% of players')+'\nknowgame.io');
 }
 $('lbF').addEventListener('submit',async e=>{e.preventDefault();const n=$('lbN').value.trim().replace(/\s+/g,' ');
@@ -762,6 +773,37 @@ $('lbF').addEventListener('submit',async e=>{e.preventDefault();const n=$('lbN')
   $('lbE').textContent='Saving…';
   try{const b=await rpc('kg_set_name',{p_day:LB.n,p_player:pid(),p_nickname:n});try{localStorage.setItem('blitz:v1:nick',n)}catch(e){}drawBoard(b)}
   catch(e){$('lbE').textContent=/nickname/.test(e.message)?'Pick a different nickname.':"Couldn't save. Try again."}});
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+const EMO='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',BC='"Barlow Condensed","Arial Narrow",sans-serif';
+async function drawCard(r){
+  try{await Promise.all(['800 100px "Barlow Condensed"','700 100px "Barlow Condensed"','600 40px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),mode=r.mode||'daily';
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#13306b');g.addColorStop(.55,'#0c1e46');g.addColorStop(1,'#070b16');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.045;x.fillStyle='#fff';for(let i=-H;i<W;i+=110){x.beginPath();x.moveTo(i,0);x.lineTo(i+44,0);x.lineTo(i+44+H,H);x.lineTo(i+H,H);x.fill()}x.restore();
+  x.fillStyle='#d22630';x.fillRect(0,0,W,14);
+  x.save();x.translate(80,80);x.scale(2.9,2.9);x.fillStyle='#d22630';rr(x,0,0,30,30,7);x.fill();x.fillStyle='#fff';x.fill(new Path2D('M8 6h4.6v7.2L18.3 6H24l-6.6 8.2L24.4 24h-5.7l-4.6-6.6-1.5 1.8V24H8z'));x.beginPath();x.arc(24.5,5.5,2.2,0,7);x.fill();x.restore();
+  x.textBaseline='middle';x.font='800 80px '+BC;x.fillStyle='#fff';x.fillText('KNOW',196,126);const kw=x.measureText('KNOW').width;x.fillStyle='#ff4a55';x.fillText('GAME',196+kw,126);
+  x.textAlign='right';x.font='600 32px Inter,sans-serif';x.fillStyle='#b8c0d4';x.fillText(mode=='daily'?'DAILY No. '+r.n:MODE[mode].name.toUpperCase(),W-80,126);x.textAlign='left';
+  x.textBaseline='alphabetic';x.font='700 34px Inter,sans-serif';x.fillStyle='#ff4a55';x.fillText('FINAL SCORE',80,330);
+  x.font='800 300px '+BC;x.fillStyle='#fff';x.fillText(fmt(r.score),66,590);
+  const rk=rank(r.score,mode).toUpperCase();x.font='800 64px '+BC;const rw=x.measureText(rk).width+64;x.fillStyle='#d22630';rr(x,80,636,rw,100,14);x.fill();x.fillStyle='#fff';x.textBaseline='middle';x.fillText(rk,112,689);
+  const rows=r.rows||[];x.font='86px '+EMO;rows.slice(0,6).forEach((l,i)=>x.fillText(l[2]?(l[3]?'💡':'✅'):'❌',80+i*118,860));
+  if(rows[6]){x.font='700 54px '+BC;x.fillStyle='#b8c0d4';x.fillText('OT',806,864);x.font='86px '+EMO;x.fillText(rows[6][2]?'✅':'❌',890,860)}
+  if(mode=='daily'&&r.pct!=null){x.font='800 64px '+BC;x.fillStyle='#fff';const a='BEAT ',b=r.pct+'%',c2=' OF PLAYERS TODAY';x.fillText(a,80,1010);let o=80+x.measureText(a).width;x.fillStyle='#ff4a55';x.fillText(b,o,1010);o+=x.measureText(b).width;x.fillStyle='#fff';x.fillText(c2,o,1010)}
+  x.fillStyle='#0a0b0f';x.fillRect(0,H-220,W,220);x.fillStyle='#d22630';x.fillRect(0,H-220,W,8);
+  x.font='600 38px Inter,sans-serif';x.fillStyle='#b8c0d4';x.fillText('Think you know more ball?',80,H-140);
+  x.font='800 84px '+BC;x.fillStyle='#fff';x.fillText('KNOWGAME.IO',80,H-66);
+  return c;
+}
+async function prepCard(r){G.card=null;const id=Symbol();G.cardId=id;try{const c=await drawCard(r);const b=await new Promise(res=>c.toBlob(res,'image/png'));if(G.cardId===id)G.card=new File([b],'knowgame-'+(r.mode=='daily'||!r.mode?'no-'+r.n:r.mode)+'.png',{type:'image/png'})}catch(e){}}
+$('bImg').onclick=async()=>{
+  const f=G.card;if(!f){$('cpd').textContent='One sec, making your image…';return}
+  track('share_image');
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:G.share})}catch(e){}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();$('cpd').textContent='Image saved';
+};
+function track(kind,ref,r){try{fetch(SB+'kg_track',{method:'POST',keepalive:true,headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({p_kind:kind,p_ref:ref||null,p_score:r?r.score:null})}).catch(()=>{})}catch(e){}}
+(function(){let ref=null;try{const u=new URL(location.href);ref=u.searchParams.get('utm_source')||u.searchParams.get('ref')||(document.referrer?new URL(document.referrer).hostname:null);if(ref==location.hostname)ref=null}catch(e){}track('visit',ref)})();
 home();
 }
 </script>
