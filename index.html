@@ -135,7 +135,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:40px}
 .final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 .big{font:800 clamp(72px,13vw,120px)/.88 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
 .rank{font:700 30px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--redt);margin:6px 0 10px}
-.grid{font-size:26px;letter-spacing:3px;margin:0 0 16px}
+.grid{font-size:26px;letter-spacing:3px;margin:0 0 4px}
+.key{font-size:13px;color:var(--mut);margin:0 0 16px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:18px}
 .stats div{padding:10px 0}.stats div+div{padding-left:14px;border-left:1px solid var(--line)}
 .stats b{display:block;font:800 32px/1 "Barlow Condensed","Arial Narrow",sans-serif}
@@ -265,6 +266,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--mut);fon
    <div class="big" id="eS">0</div>
    <div class="rank" id="eRk"></div>
    <p class="grid" id="eG"></p>
+   <p class="key">🟩 Right &nbsp; 🟨 Right with a hint &nbsp; ⬛ Missed &nbsp; ✅ Won Overtime</p>
    <div class="row"><button class="btn" id="bShare">Copy result</button><button class="btn q" id="bOther"></button><span class="note" id="cpd"></span></div>
    <div class="stats" id="eSt"></div>
    <div class="lb hide" id="lb" aria-live="polite">
@@ -693,10 +695,11 @@ function answer(txt){
 }
 function next(){G.i++;if(G.i==6)wager();else if(G.i>6)finish();else ask()}
 function wager(){view('vW');$('qn').textContent='OT';const r=$('wR');r.max=G.score;r.step=G.score>200?10:1;r.value=Math.round(G.score/2/(+r.step))*(+r.step);G.wager=+r.value;$('wV').textContent=fmt(G.wager)}
+const gridOf=rows=>rows.slice(0,6).map(l=>l[2]?(l[3]?'🟨':'🟩'):'⬛').join('')+' '+(rows[6]&&rows[6][2]?'✅':'❌');
 const RANKS=[['Walk-on',0],['Starter',400],['All-Star',900],['MVP',1500],['Hall of Famer',2200],['Ball Knower',3000]];
 function rank(s,mode){const k=mode=='easy'?.4:mode=='hard'?1.3:1;let n=RANKS[0][0];RANKS.forEach(([r,t])=>{if(s>=t*k)n=r});return n}
 function finish(){
-  const r={day:dk,n:day,mode:G.mode,score:G.score,grid:G.log.slice(0,6).map(l=>l[2]?(l[3]?'🟦':'🟥'):'⬛').join('')+' '+(G.log[6][2]?'✅':'❌'),rows:G.log};
+  const r={day:dk,n:day,mode:G.mode,score:G.score,grid:gridOf(G.log),rows:G.log};
   const s=load(G.mode);s.played=(s.played||0)+1;s.best=Math.max(s.best||0,G.score);
   if(G.mode=='daily'){const y=new Date(d);y.setDate(y.getDate()-1);s.days=s.prevDay==dkey(y)?(s.days||0)+1:(s.prevDay==dk?s.days:1);s.prevDay=dk;s.last=r}
   store(G.mode,s);end(r);
@@ -705,7 +708,7 @@ function end(r){
   const mode=r.mode||'daily',s=load(mode),daily=mode=='daily';G.mode=mode;
   view('vEnd');$('eLbl').textContent=daily?'Final · Daily No. '+r.n:'Final · '+MODE[mode].name;
   $('eS').dataset.v=0;count($('eS'),r.score);
-  $('eRk').textContent=rank(r.score,mode);$('eG').textContent=r.grid;
+  $('eRk').textContent=rank(r.score,mode);if(r.rows&&r.rows.length>6)r.grid=gridOf(r.rows);$('eG').textContent=r.grid;
   $('eSt').innerHTML=(daily?[['Played',s.played||0],['Day streak',s.days||0],['Best',fmt(s.best||0)]]:[['Rounds',s.played||0],['This round',fmt(r.score)],['Best',fmt(s.best||0)]]).map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('');
   $('eT').innerHTML=(r.rows||[]).map((x,i)=>`<tr><td>${i==6?'OT':i+1}</td><td>${esc(x[1])}<small>${esc(x[0])}${x[3]?' · '+(x[3]===true?'options':x[3]):''}</small></td><td style="color:${x[2]?'var(--bluet)':'var(--mut)'}">${x[4]>0?'+':''}${fmt(x[4])}</td></tr>`).join('');
   $('bOther').textContent=daily?'Practice round':'Play again';
